@@ -149,5 +149,1933 @@
   "pi": "Liu, Alice",
   "category": "COM",
   "subcategory": "WFSC"
+ },
+ "1035": {
+  "targets": [
+   [
+    "WFSC_North01",
+    264.255,
+    73.125
+   ],
+   [
+    "WFSC_North02",
+    271.385,
+    66.375
+   ],
+   [
+    "WFSC_North03",
+    289.831,
+    68.625
+   ],
+   [
+    "WFSC_North04",
+    334.286,
+    77.625
+   ],
+   [
+    "WFSC_North05",
+    26.809,
+    73.125
+   ],
+   [
+    "WFSC_North06",
+    40.755,
+    70.875
+   ],
+   [
+    "SIAF_Update",
+    80.55262,
+    -69.51297
+   ]
+  ],
+  "title": "CAR-050 WFI Defocused Imaging (ACM Focus Sweep) #1",
+  "pi": "Jurling, Alden",
+  "category": "COM",
+  "subcategory": "WFSC"
+ },
+ "1020": {
+  "targets": [
+   [
+    "high-zodi-near-sun",
+    156.5,
+    10.0
+   ],
+   [
+    "high-zodi-moderate-sun",
+    155.4390171,
+    19.3391
+   ],
+   [
+    "ZodiSweep1",
+    316.3895496,
+    -7.20744
+   ],
+   [
+    "ZodiSweep2",
+    317.9872737,
+    -11.6336
+   ],
+   [
+    "ZodiSweep3",
+    319.4990013,
+    -16.09691
+   ],
+   [
+    "ZodiSweep4",
+    320.9379492,
+    -20.59243
+   ],
+   [
+    "ZodiSweep5",
+    322.3162446,
+    -25.11593
+   ],
+   [
+    "ZodiSweep6",
+    323.6453317,
+    -29.66375
+   ],
+   [
+    "ZodiSweep7",
+    324.9364246,
+    -34.23268
+   ],
+   [
+    "ZodiSweep8",
+    326.2010629,
+    -38.81991
+   ],
+   [
+    "ZodiSweep9",
+    327.4518754,
+    -43.42291
+   ],
+   [
+    "ZodiSweep10",
+    328.7037271,
+    -48.03941
+   ]
+  ],
+  "title": "CAR-168: Backgrounds",
+  "pi": "Barclay, Thomas",
+  "category": "COM",
+  "subcategory": "WFI"
+ },
+ "1028": {
+  "targets": [
+   [
+    "SIAFUpdate",
+    80.48875,
+    -69.49942
+   ],
+   [
+    "ContingencySparserField",
+    73.2125,
+    -67.3
+   ],
+   [
+    "WFSC_North01",
+    264.255,
+    73.125
+   ],
+   [
+    "Ori-Trapezium",
+    83.81875,
+    -5.38722
+   ],
+   [
+    "CGI_target",
+    80.5576667,
+    -69.5127
+   ],
+   [
+    "CGI_target2",
+    80.5525,
+    -69.51338
+   ],
+   [
+    "-11-UMi",
+    229.2745396,
+    71.8239
+   ],
+   [
+    "SIAFDeep8",
+    264.255,
+    73.125
+   ],
+   [
+    "CGI1059",
+    138.2999167,
+    -69.71719
+   ],
+   [
+    "EDFN",
+    268.0529,
+    64.781
+   ],
+   [
+    "M51",
+    202.4695833,
+    47.19525
+   ]
+  ],
+  "title": "CAR-086 Alignment Star Tracker to WFI",
+  "pi": "Vila, Begona",
+  "category": "COM",
+  "subcategory": "WFI"
+ },
+ "1047": {
+  "targets": [
+   [
+    "SIAFUpdate",
+    80.48875,
+    -69.49942
+   ],
+   [
+    "LH-3",
+    73.2125,
+    -67.3
+   ]
+  ],
+  "title": "CAR-196 WFI Unguided Observations",
+  "pi": "Rizzo, Maxime",
+  "category": "COM",
+  "subcategory": "WFI"
+ },
+ "1054": {
+  "targets": [
+   [
+    "Galactic_Center",
+    266.4166667,
+    -29.00778
+   ],
+   [
+    "autumn-tile3-00",
+    267.9853263,
+    -29.3577
+   ],
+   [
+    "Map_Center",
+    267.0425,
+    -28.98181
+   ],
+   [
+    "Gap_Fill_Center",
+    266.8917683,
+    -29.00862
+   ]
+  ],
+  "title": "CAR-910 Early GBTDS observations",
+  "pi": "Barclay, Thomas",
+  "category": "COM",
+  "subcategory": "WFI"
+ },
+ "1022": {
+  "targets": [
+   [
+    "Target_01",
+    249.8213767,
+    49.40258
+   ],
+   [
+    "Target_02",
+    249.5161813,
+    48.94412
+   ],
+   [
+    "Target_03",
+    249.2165471,
+    48.48486
+   ],
+   [
+    "Target_04",
+    248.9222954,
+    48.02485
+   ],
+   [
+    "Target_05",
+    248.6332537,
+    47.56409
+   ],
+   [
+    "Target_06",
+    248.4906346,
+    47.33344
+   ],
+   [
+    "Target_07",
+    248.3492562,
+    47.10262
+   ],
+   [
+    "Target_08",
+    248.2090992,
+    46.87163
+   ],
+   [
+    "Target_09",
+    248.0701433,
+    46.64046
+   ],
+   [
+    "Target_10",
+    247.9323708,
+    46.40913
+   ],
+   [
+    "Target_11",
+    247.7957621,
+    46.17763
+   ],
+   [
+    "Target_12",
+    247.6602996,
+    45.94597
+   ],
+   [
+    "Target_13",
+    247.5259646,
+    45.71416
+   ],
+   [
+    "Target_14",
+    247.2606079,
+    45.25006
+   ],
+   [
+    "Target_15",
+    246.9995558,
+    44.78536
+   ],
+   [
+    "RollTarget",
+    215.910095,
+    -87.11327
+   ]
+  ],
+  "title": "CAR-170: Straylight From Sky",
+  "pi": "Rizzo, Maxime",
+  "category": "COM",
+  "subcategory": "WFI"
+ },
+ "1024": {
+  "targets": [
+   [
+    "NAME-LMC",
+    80.8941667,
+    -69.75611
+   ],
+   [
+    "Dense-field",
+    281.52862,
+    -6.41028
+   ],
+   [
+    "NGC-6819",
+    295.3270833,
+    40.19
+   ],
+   [
+    "Euclid-selfcal",
+    268.812745,
+    65.28559
+   ],
+   [
+    "ABELL-3266",
+    67.85042,
+    -61.44389
+   ]
+  ],
+  "title": "CAR-172: Count-rate dependent nonlinearity (Lamp-on-Lamp-off)",
+  "pi": "Choi, Ami",
+  "category": "COM",
+  "subcategory": "WFI"
+ },
+ "1029": {
+  "targets": [
+   [
+    "WIM",
+    80.48875,
+    -69.49942
+   ]
+  ],
+  "title": "CAR-093 WIM Closed Loop Guiding",
+  "pi": "Vila, Begona",
+  "category": "COM",
+  "subcategory": "WFI"
+ },
+ "1031": {
+  "targets": [
+   [
+    "WFSC_North01",
+    264.255,
+    73.125
+   ]
+  ],
+  "title": "CAR-095 WFI Defocus Guiding â?? with ACM moves - CAR-95",
+  "pi": "Vila, Begona",
+  "category": "COM",
+  "subcategory": "WFSC"
+ },
+ "1048": {
+  "targets": [
+   [
+    "EDFN-1",
+    273.0,
+    65.6
+   ],
+   [
+    "EDFN-2",
+    271.5,
+    65.65
+   ],
+   [
+    "EDFN-3",
+    274.5,
+    64.95
+   ],
+   [
+    "EDFN-4",
+    272.47,
+    65.475
+   ],
+   [
+    "EDFN-5",
+    271.25,
+    66.7
+   ],
+   [
+    "EDFN-6",
+    273.95,
+    64.59
+   ]
+  ],
+  "title": "CAR-197 Spectroscopy Persistence",
+  "pi": "Mehta, Vihang",
+  "category": "COM",
+  "subcategory": "WFI"
+ },
+ "1052": {
+  "targets": [
+   [
+    "GD-153",
+    194.2596771,
+    22.03129
+   ],
+   [
+    "PG-1657+344",
+    254.7129687,
+    34.31481
+   ],
+   [
+    "GD-71",
+    88.1150829,
+    15.88701
+   ],
+   [
+    "LMC_HBstar",
+    79.3444387,
+    -68.58079
+   ]
+  ],
+  "title": "Bright Spectrophotometric Standards",
+  "pi": "Calamida, Annalisa",
+  "category": "COM",
+  "subcategory": "WFSC"
+ },
+ "1053": {
+  "targets": [
+   [
+    "Region-1",
+    280.5469,
+    -3.5833
+   ],
+   [
+    "Region-2",
+    279.1406,
+    -10.8069
+   ],
+   [
+    "Region-3",
+    279.1406,
+    -9.5941
+   ],
+   [
+    "Region-4",
+    278.4375,
+    -10.1999
+   ],
+   [
+    "Region-5",
+    283.359375,
+    -2.38802
+   ],
+   [
+    "Region-6",
+    284.0625,
+    -1.79078
+   ],
+   [
+    "Region-7",
+    293.90625,
+    21.38194
+   ]
+  ],
+  "title": "CAR-907 - High-Extinction Guiging Opportunity Activity",
+  "pi": "Lajoie, Charles-Philippe",
+  "category": "COM",
+  "subcategory": "WFI"
+ },
+ "1062": {
+  "targets": [
+   [
+    "EUCLID-SOUTH-DEEP",
+    58.9,
+    -49.32
+   ]
+  ],
+  "title": "CAR-915: Early Demonstration of HLTDS observation strategy and performance",
+  "pi": "Hounsell, Rebekah",
+  "category": "COM",
+  "subcategory": "WFI"
+ },
+ "1083": {
+  "targets": [
+   [
+    "Ecliptic-Plane-Pointing-01",
+    303.1226479,
+    -19.92604
+   ],
+   [
+    "NAME-Ori-Trapezium",
+    83.81875,
+    -5.38722
+   ]
+  ],
+  "title": "CAR-916.5: Orion Nebula/Trapezium Cluster",
+  "pi": "Hedges, Christina Louise",
+  "category": "COM",
+  "subcategory": "WFI"
+ },
+ "1034": {
+  "targets": [
+   [
+    "EDFNPRISM",
+    268.813,
+    65.29
+   ]
+  ],
+  "title": "CAR-088 WSM PRISM Checkout",
+  "pi": "Vila, Begona",
+  "category": "COM",
+  "subcategory": "WFI"
+ },
+ "1084": {
+  "targets": [
+   [
+    "WFSC_North01",
+    264.255,
+    73.125
+   ]
+  ],
+  "title": "CAR-917: PFAC Deep Field",
+  "pi": "Barclay, Thomas",
+  "category": "COM",
+  "subcategory": "WFI"
+ },
+ "1055": {
+  "targets": [
+   [
+    "MESSIER-013",
+    250.42342,
+    36.46154
+   ]
+  ],
+  "title": "CAR-912 Time series of a second crowded field",
+  "pi": "Barclay, Thomas",
+  "category": "COM",
+  "subcategory": "WFI"
+ },
+ "1086": {
+  "targets": [
+   [
+    "HCG-31",
+    75.4041667,
+    -4.25667
+   ],
+   [
+    "HCG-87",
+    312.0458333,
+    -19.84
+   ]
+  ],
+  "title": "CAR-920 Opportunity: HLWAS region target tiling checkout",
+  "pi": "Lajoie, Charles-Philippe",
+  "category": "COM",
+  "subcategory": "WFI"
+ },
+ "1087": {
+  "targets": [
+   [
+    "KeplerModule2",
+    281.913085,
+    43.4425
+   ],
+   [
+    "KeplerModule3",
+    284.28998,
+    41.20344
+   ],
+   [
+    "KeplerModule4",
+    286.5067225,
+    38.91949
+   ],
+   [
+    "KeplerModule6",
+    282.5192,
+    47.46225
+   ],
+   [
+    "KeplerModule7",
+    285.0550325,
+    45.20473
+   ],
+   [
+    "KeplerModule8",
+    287.39217,
+    42.89555
+   ],
+   [
+    "KeplerModule9",
+    289.562725,
+    40.54232
+   ],
+   [
+    "KeplerModule10",
+    291.582045,
+    38.15335
+   ],
+   [
+    "KeplerModule11",
+    285.9054175,
+    49.20154
+   ],
+   [
+    "KeplerModule12",
+    288.390035,
+    46.8764
+   ],
+   [
+    "KeplerModule13",
+    290.6668525,
+    44.49943
+   ],
+   [
+    "KeplerModule14",
+    292.7649675,
+    42.08285
+   ],
+   [
+    "KeplerModule15",
+    294.7069275,
+    39.62891
+   ],
+   [
+    "KeplerModule16",
+    289.52945,
+    50.83804
+   ],
+   [
+    "KeplerModule17",
+    291.9348525,
+    48.44484
+   ],
+   [
+    "KeplerModule18",
+    294.121955,
+    46.00569
+   ],
+   [
+    "KeplerModule19",
+    296.123335,
+    43.52848
+   ],
+   [
+    "KeplerModule20",
+    297.9658075,
+    41.01822
+   ],
+   [
+    "KeplerModule22",
+    295.694245,
+    49.89813
+   ],
+   [
+    "KeplerModule23",
+    297.7603625,
+    47.40081
+   ],
+   [
+    "KeplerModule24",
+    299.63947,
+    44.87105
+   ]
+  ],
+  "title": "CAR-916.4: Kepler mega tile",
+  "pi": "Hedges, Christina Louise",
+  "category": "COM",
+  "subcategory": "WFI"
+ },
+ "1033": {
+  "targets": [
+   [
+    "CAR144",
+    269.7329167,
+    66.01769
+   ],
+   [
+    "GRISM",
+    268.813,
+    65.29
+   ],
+   [
+    "SIAFDeep8",
+    264.255,
+    73.125
+   ]
+  ],
+  "title": "CAR-087 WSM GRISM Checkout",
+  "pi": "Vila, Begona",
+  "category": "COM",
+  "subcategory": "WFI"
+ },
+ "1036": {
+  "targets": [
+   [
+    "WFSC_North01",
+    264.255,
+    73.125
+   ],
+   [
+    "WFSC_North02",
+    271.385,
+    66.375
+   ],
+   [
+    "WFSC_North03",
+    289.831,
+    68.625
+   ],
+   [
+    "WFSC_North04",
+    334.286,
+    77.625
+   ],
+   [
+    "WFSC_North05",
+    26.809,
+    73.125
+   ],
+   [
+    "WFSC_North06",
+    40.755,
+    70.875
+   ]
+  ],
+  "title": "CAR-056 Multi-element WFI FDPR characterization",
+  "pi": "Jurling, Alden",
+  "category": "COM",
+  "subcategory": "WFSC"
+ },
+ "1093": {
+  "targets": [
+   [
+    "GD-153",
+    194.2596771,
+    22.03129
+   ],
+   [
+    "PG-1657+344",
+    254.7129687,
+    34.31481
+   ],
+   [
+    "GD-71",
+    88.1150829,
+    15.88701
+   ],
+   [
+    "LMC_HBstar",
+    79.3444387,
+    -68.58079
+   ]
+  ],
+  "title": "CAR-905.2 Bright Spectrophotometric Standards No Defocus",
+  "pi": "Calamida, Annalisa",
+  "category": "COM",
+  "subcategory": "WFI"
+ },
+ "1088": {
+  "targets": [
+   [
+    "WFSC_North01",
+    264.255,
+    73.125
+   ],
+   [
+    "EDFN",
+    268.813,
+    65.286
+   ],
+   [
+    "CDFS",
+    52.6791667,
+    -28.01889
+   ]
+  ],
+  "title": "CAR-919: Dithered Grism Opportunity CAR",
+  "pi": "Rhoads, James",
+  "category": "COM",
+  "subcategory": "WFI"
+ },
+ "1032": {
+  "targets": [],
+  "title": "CAR-055 Alignment WFI to CGI",
+  "pi": "Vila, Begona",
+  "category": "COM",
+  "subcategory": "WFI"
+ },
+ "1041": {
+  "targets": [
+   [
+    "DFTEnable",
+    80.48875,
+    -69.49917
+   ]
+  ],
+  "title": "CAR-195: Enable DFT WIM Guiding",
+  "pi": "Vila, Begona",
+  "category": "COM",
+  "subcategory": "WFI"
+ },
+ "1026": {
+  "targets": [
+   [
+    "-alf-Lyr",
+    279.234735,
+    38.78369
+   ],
+   [
+    "Off-Vega",
+    282.25,
+    38.33333
+   ]
+  ],
+  "title": "CAR-174: Dark Attenuation",
+  "pi": "Switzer, Eric",
+  "category": "COM",
+  "subcategory": "WFI"
+ },
+ "1059": {
+  "targets": [
+   [
+    "Mosaic_Target",
+    159.4916667,
+    -58.55611
+   ]
+  ],
+  "title": "CAR 169.1: Mosaics and Dithers - BOXGAP6, 3x1, Imaging",
+  "pi": "Schlieder, Joshua",
+  "category": "COM",
+  "subcategory": "WFI"
+ },
+ "1008": {
+  "targets": [
+   [
+    "LMC-FIELD1",
+    80.5,
+    -69.5
+   ]
+  ],
+  "title": "CAR-140: WFI Photometric Stability",
+  "pi": "Casertano, Stefano",
+  "category": "COM",
+  "subcategory": "WFI"
+ },
+ "1049": {
+  "targets": [
+   [
+    "COSMOS",
+    150.21,
+    2.28
+   ],
+   [
+    "ELAIS-S1",
+    9.45,
+    -44.02
+   ],
+   [
+    "EXTENDED-CHANDRA-",
+    52.98,
+    -28.12
+   ]
+  ],
+  "title": "RAPID CAR-198 Implementation",
+  "pi": "Jencson, Jacob",
+  "category": "COM",
+  "subcategory": "WFI"
+ },
+ "1061": {
+  "targets": [
+   [
+    "Dither_target_center",
+    52.6791667,
+    -52.53056
+   ]
+  ],
+  "title": "CAR 169.3: Mosaics and Dithers - BOXGAP9 and SUB4/2, Imaging and Spectroscopy",
+  "pi": "Schlieder, Joshua",
+  "category": "COM",
+  "subcategory": "WFI"
+ },
+ "1016": {
+  "targets": [
+   [
+    "GRW+70-5824",
+    204.710325,
+    70.28546
+   ],
+   [
+    "AGK+81-266",
+    140.3299042,
+    81.72434
+   ]
+  ],
+  "title": "CAR-148: Absolute flux and spectrophotometric stability (PRISM)",
+  "pi": "Walth, Gregory",
+  "category": "COM",
+  "subcategory": "WFI"
+ },
+ "1040": {
+  "targets": [],
+  "title": "CAR-193: WFI Parallels to CGI primary observations",
+  "pi": "Rhoads, James",
+  "category": "COM",
+  "subcategory": "WFI"
+ },
+ "1089": {
+  "targets": [
+   [
+    "Lagoon_Nebula",
+    270.8,
+    -24.38333
+   ],
+   [
+    "Eagle_Nebula",
+    274.6879167,
+    -13.79194
+   ],
+   [
+    "Trifid_Nebula",
+    270.675,
+    -22.97167
+   ],
+   [
+    "M-24",
+    274.2,
+    -18.55
+   ],
+   [
+    "M-33",
+    23.4620692,
+    30.66017
+   ],
+   [
+    "M-81",
+    148.8882196,
+    69.06529
+   ],
+   [
+    "M-101",
+    210.8024292,
+    54.34875
+   ],
+   [
+    "Andromeda",
+    10.6847083,
+    41.26875
+   ],
+   [
+    "Pleiades",
+    56.6008333,
+    24.11389
+   ],
+   [
+    "OPH-CORE",
+    246.6273454,
+    -24.38449
+   ],
+   [
+    "LDN-1527",
+    69.9758075,
+    26.0549
+   ],
+   [
+    "Embryo_Nebula",
+    52.2970829,
+    31.31
+   ],
+   [
+    "IC348",
+    56.1321,
+    32.1589
+   ],
+   [
+    "Lion_Nebula",
+    334.7875,
+    56.07917
+   ],
+   [
+    "HST_UltraDeepField",
+    53.1625254,
+    -27.78964
+   ],
+   [
+    "Spider_GlobularCluster",
+    245.8966667,
+    -26.52575
+   ],
+   [
+    "Rose_GlobularCluster",
+    229.6384167,
+    2.08103
+   ],
+   [
+    "M7_OpenCluster",
+    268.4470833,
+    -34.84111
+   ],
+   [
+    "M10_GlobularCluster",
+    254.2877083,
+    -4.10031
+   ],
+   [
+    "Pegasus_GlobularCluster",
+    322.4930417,
+    12.167
+   ],
+   [
+    "RingNebula",
+    283.3962367,
+    33.02913
+   ],
+   [
+    "OwlNebula",
+    168.6988012,
+    55.01902
+   ],
+   [
+    "Cateye_Galaxy",
+    192.7211408,
+    41.12025
+   ],
+   [
+    "NGC-104",
+    6.0223292,
+    -72.08144
+   ],
+   [
+    "CenA",
+    201.3651,
+    -43.0191
+   ],
+   [
+    "Bubble_Nebula",
+    350.20125,
+    61.20167
+   ],
+   [
+    "Veil_Nebula",
+    311.4083333,
+    30.70833
+   ],
+   [
+    "Cygnus_Loop",
+    312.75,
+    30.88333
+   ],
+   [
+    "Helix_Nebula",
+    337.410625,
+    -20.83711
+   ],
+   [
+    "Rosette_Nebula",
+    98.0,
+    4.99833
+   ],
+   [
+    "M81",
+    148.88822,
+    69.06529
+   ],
+   [
+    "NGC_1433",
+    55.4812958,
+    -47.22761
+   ],
+   [
+    "SMC",
+    13.1866667,
+    -72.82861
+   ],
+   [
+    "SculptorPinwheel",
+    13.7228333,
+    -37.68439
+   ],
+   [
+    "beta-Car",
+    138.29988,
+    -69.71716
+   ],
+   [
+    "NGC_2936_porpoise",
+    144.4339167,
+    2.76089
+   ],
+   [
+    "NGC_4038_4039_Antennae",
+    180.4708333,
+    -18.86758
+   ],
+   [
+    "M51",
+    202.4695833,
+    47.19525
+   ],
+   [
+    "Condor_Galaxy",
+    304.235,
+    -70.76808
+   ],
+   [
+    "Tarantula_Nebula",
+    84.65,
+    -69.08639
+   ],
+   [
+    "Butterfly_Nebula",
+    258.4354167,
+    -37.10311
+   ],
+   [
+    "Pyxis_Nebula",
+    139.0055,
+    -36.62703
+   ],
+   [
+    "Taurus_Point",
+    68.48175,
+    24.45343
+   ],
+   [
+    "NGC_7000",
+    314.6958333,
+    44.33
+   ]
+  ],
+  "title": "CAR-922: Gap Filling Opportunities 1",
+  "pi": "Hedges, Christina Louise",
+  "category": "COM",
+  "subcategory": "WFI"
+ },
+ "1037": {
+  "targets": [
+   [
+    "WFSC_North01",
+    264.255,
+    73.125
+   ],
+   [
+    "WFSC_North02",
+    271.385,
+    66.375
+   ],
+   [
+    "WFSC_North03",
+    289.831,
+    68.625
+   ],
+   [
+    "WFSC_North04",
+    334.286,
+    77.625
+   ],
+   [
+    "WFSC_North05",
+    26.809,
+    73.125
+   ],
+   [
+    "WFSC_North06",
+    40.755,
+    70.875
+   ],
+   [
+    "SIAF_Update",
+    80.55262,
+    -69.51297
+   ]
+  ],
+  "title": "CAR-060 PFAC Maintenance",
+  "pi": "Jurling, Alden",
+  "category": "COM",
+  "subcategory": "WFSC"
+ },
+ "1013": {
+  "targets": [
+   [
+    "GRW+70-5824",
+    204.710325,
+    70.28546
+   ],
+   [
+    "AGK+81-266",
+    140.3299042,
+    81.72434
+   ]
+  ],
+  "title": "CAR-145: Absolute flux and spectrophotometric stability (GRISM)",
+  "pi": "Walth, Gregory",
+  "category": "COM",
+  "subcategory": "WFI"
+ },
+ "1023": {
+  "targets": [
+   [
+    "SCA14_vertical_001",
+    206.6174854,
+    49.07424
+   ],
+   [
+    "SCA14_horizontal_002",
+    206.5923096,
+    49.14861
+   ],
+   [
+    "SCA5_vertical_003",
+    206.8099692,
+    49.60389
+   ],
+   [
+    "SCA5_horizontal_004",
+    206.7359346,
+    49.5447
+   ],
+   [
+    "SCA14_cen_005",
+    219.2826621,
+    53.87755
+   ],
+   [
+    "SCA5_cen_006",
+    219.5935225,
+    54.24148
+   ],
+   [
+    "SCA14_vertical_007",
+    206.6174854,
+    49.07424
+   ],
+   [
+    "SCA14_horizontal_008",
+    206.5923096,
+    49.14861
+   ],
+   [
+    "SCA5_vertical_009",
+    206.8099692,
+    49.60389
+   ],
+   [
+    "SCA5_horizontal_010",
+    206.7359346,
+    49.5447
+   ],
+   [
+    "SCA14_cen_011",
+    219.2826621,
+    53.87755
+   ],
+   [
+    "SCA5_cen_012",
+    219.5935225,
+    54.24148
+   ],
+   [
+    "OUT_pos_1_a_013",
+    59.8522158,
+    -57.65099
+   ],
+   [
+    "OUT_pos_1_b_014",
+    56.0926392,
+    -64.77945
+   ],
+   [
+    "OUT_pos_1_c_015",
+    64.7695125,
+    -67.95515
+   ],
+   [
+    "OUT_pos_1_d_016",
+    80.5562037,
+    -64.45774
+   ],
+   [
+    "OUT_pos_1_e_017",
+    79.5915825,
+    -59.6065
+   ],
+   [
+    "OUT_pos_1_f_018",
+    67.9320971,
+    -55.9474
+   ],
+   [
+    "OUT_pos_2_a_019",
+    57.474035,
+    -59.09901
+   ],
+   [
+    "OUT_pos_2_b_020",
+    55.2786721,
+    -62.9187
+   ],
+   [
+    "OUT_pos_3_a_021",
+    67.3560237,
+    -60.69194
+   ],
+   [
+    "OUT_pos_3_b_022",
+    66.7501988,
+    -63.27566
+   ],
+   [
+    "IN_pos_4_a_023",
+    95.9958496,
+    -52.62027
+   ],
+   [
+    "IN_pos_4_b_024",
+    96.0764388,
+    -52.74891
+   ],
+   [
+    "IN_pos_5_a_025",
+    95.91288,
+    -52.56536
+   ],
+   [
+    "IN_pos_5_b_026",
+    96.0763217,
+    -52.82297
+   ],
+   [
+    "SCAN_RCHANNEL_027",
+    86.3053371,
+    -50.15898
+   ],
+   [
+    "SCAN_RCHANNEL_028",
+    60.2242975,
+    -57.3537
+   ],
+   [
+    "SCAN_RCHANNEL_029",
+    59.9484196,
+    -57.49185
+   ],
+   [
+    "SCAN_RCHANNEL_030",
+    59.6688187,
+    -57.63017
+   ],
+   [
+    "SCAN_RCHANNEL_031",
+    59.3871308,
+    -57.76781
+   ],
+   [
+    "SCAN_RCHANNEL_032",
+    59.1101563,
+    -57.90148
+   ],
+   [
+    "SCAN_RCHANNEL_033",
+    58.8191262,
+    -58.04018
+   ],
+   [
+    "SCAN_ROGUEPATH_034",
+    57.4755492,
+    -59.09921
+   ],
+   [
+    "SCAN_ROGUEPATH_035",
+    58.2024987,
+    -58.61113
+   ],
+   [
+    "SCAN_ROGUEPATH_036",
+    56.8736271,
+    -59.93871
+   ],
+   [
+    "SCAN_ROGUEPATH_037",
+    55.8992863,
+    -59.73089
+   ],
+   [
+    "SCAN_ROGUEPATH_038",
+    56.7878179,
+    -58.84101
+   ],
+   [
+    "SCAN_ROGUEPATH_039",
+    57.6240754,
+    -58.38073
+   ],
+   [
+    "SCAN_ROGUEPATH_040",
+    57.4318046,
+    -60.05969
+   ],
+   [
+    "SCAN_ROGUEPATH_041",
+    58.2386775,
+    -59.32708
+   ],
+   [
+    "SCAN_ROGUEPATH_042",
+    58.8975004,
+    -58.87082
+   ],
+   [
+    "SCAN_ROGUEPATH_043",
+    56.2712867,
+    -59.28176
+   ],
+   [
+    "SCAN_ROGUEPATH_044",
+    57.1727208,
+    -59.53105
+   ],
+   [
+    "SCAN_ROGUEPATH_045",
+    57.8074942,
+    -59.68439
+   ],
+   [
+    "SCAN_ROGUEPATH_046",
+    54.9025546,
+    -60.80246
+   ],
+   [
+    "SCAN_ROGUEPATH_047",
+    56.0763158,
+    -60.96616
+   ],
+   [
+    "SCAN_ROGUEPATH_048",
+    56.6867208,
+    -61.04696
+   ],
+   [
+    "SCAN_ROGUEPATH_049",
+    55.2803542,
+    -62.91893
+   ],
+   [
+    "SCAN_ROGUEPATH_050",
+    55.4423704,
+    -63.52618
+   ],
+   [
+    "SCAN_ROGUEPATH_051",
+    55.6566108,
+    -62.04583
+   ],
+   [
+    "SCAN_ROGUEPATH_052",
+    54.5366446,
+    -61.96619
+   ],
+   [
+    "SCAN_ROGUEPATH_053",
+    54.3191408,
+    -62.95483
+   ],
+   [
+    "SCAN_ROGUEPATH_054",
+    54.5949667,
+    -63.57052
+   ],
+   [
+    "SCAN_ROGUEPATH_055",
+    56.3011713,
+    -62.08209
+   ],
+   [
+    "SCAN_ROGUEPATH_056",
+    56.27341,
+    -62.91645
+   ],
+   [
+    "SCAN_ROGUEPATH_057",
+    56.4320279,
+    -63.47638
+   ],
+   [
+    "SCAN_ROGUEPATH_058",
+    54.3517825,
+    -62.44375
+   ],
+   [
+    "SCAN_ROGUEPATH_059",
+    55.4793458,
+    -62.4712
+   ],
+   [
+    "SCAN_ROGUEPATH_060",
+    56.2468925,
+    -62.49975
+   ],
+   [
+    "SCAN_DRAGON1_061",
+    69.2754875,
+    -61.96107
+   ],
+   [
+    "SCAN_DRAGON1_062",
+    69.2714833,
+    -61.98601
+   ],
+   [
+    "SCAN_DRAGON1_063",
+    69.2674725,
+    -62.01093
+   ],
+   [
+    "SCAN_DRAGON1_064",
+    69.2634546,
+    -62.03586
+   ],
+   [
+    "SCAN_DRAGON1_065",
+    69.2594304,
+    -62.06079
+   ],
+   [
+    "SCAN_DRAGON1_066",
+    69.2721467,
+    -62.0111
+   ],
+   [
+    "SCAN_DRAGON1_067",
+    69.2708721,
+    -62.01106
+   ],
+   [
+    "SCAN_DRAGON1_068",
+    69.2695971,
+    -62.01101
+   ],
+   [
+    "SCAN_DRAGON1_069",
+    69.2681096,
+    -62.01096
+   ],
+   [
+    "SCAN_DRAGON1_070",
+    69.266835,
+    -62.01091
+   ],
+   [
+    "SCAN_DRAGON1_071",
+    69.2653475,
+    -62.01086
+   ],
+   [
+    "SCAN_DRAGON1_072",
+    69.2640729,
+    -62.01081
+   ],
+   [
+    "SCAN_DRAGON1_073",
+    69.2627979,
+    -62.01077
+   ],
+   [
+    "SCAN_DRAGON2_074",
+    69.2189333,
+    -61.94542
+   ],
+   [
+    "SCAN_DRAGON2_075",
+    69.2092112,
+    -61.94226
+   ],
+   [
+    "SCAN_DRAGON2_076",
+    69.2101192,
+    -61.93668
+   ],
+   [
+    "SCAN_DRAGON2_077",
+    69.220745,
+    -61.93425
+   ],
+   [
+    "SCAN_DRAGON2_078",
+    69.2304658,
+    -61.93741
+   ],
+   [
+    "SCAN_DRAGON2_079",
+    69.2295621,
+    -61.94299
+   ],
+   [
+    "SCAN_DRAGON2_080",
+    69.2189333,
+    -61.94542
+   ],
+   [
+    "NEGATIVE_1_081",
+    69.5535067,
+    -62.15642
+   ],
+   [
+    "NEGATIVE_2_082",
+    69.5736221,
+    -62.02375
+   ]
+  ],
+  "title": "CAR171 - Ghosts and Scattered light",
+  "pi": "Rizzo, Maxime",
+  "category": "COM",
+  "subcategory": "WFI"
+ },
+ "1006": {
+  "targets": [
+   [
+    "RATF",
+    80.5,
+    -69.5
+   ]
+  ],
+  "title": "CAR-138: WFI photometric and astrometric performance",
+  "pi": "Bellini, Andrea",
+  "category": "COM",
+  "subcategory": "WFI"
+ },
+ "1060": {
+  "targets": [
+   [
+    "Dither_Target",
+    50.7166667,
+    -37.19806
+   ]
+  ],
+  "title": "CAR 169.2: Mosaics and Dithers - BOXGAP9 and SUB4/2, Imaging",
+  "pi": "Schlieder, Joshua",
+  "category": "COM",
+  "subcategory": "WFI"
+ },
+ "1092": {
+  "targets": [],
+  "title": "CAR-218: Parallels to CGI Limited HOWFSC Test",
+  "pi": "Rhoads, James",
+  "category": "COM",
+  "subcategory": "WFI"
+ },
+ "1017": {
+  "targets": [
+   [
+    "SMC-SMP-20",
+    14.0224583,
+    -70.32353
+   ]
+  ],
+  "title": "CAR-149: Dispersion Solution (PRISM)",
+  "pi": "Walth, Gregory",
+  "category": "COM",
+  "subcategory": "WFI"
+ },
+ "1007": {
+  "targets": [
+   [
+    "Kepler-Field1",
+    294.3208333,
+    46.38833
+   ]
+  ],
+  "title": "WFI Bandpass Uniformity",
+  "pi": "Casertano, Stefano",
+  "category": "COM",
+  "subcategory": "WFI"
+ },
+ "1014": {
+  "targets": [
+   [
+    "SMC-SMP-20",
+    14.0224583,
+    -70.32353
+   ]
+  ],
+  "title": "CAR-146: Dispersion Solution (GRISM)",
+  "pi": "Walth, Gregory",
+  "category": "COM",
+  "subcategory": "WFI"
+ },
+ "1019": {
+  "targets": [
+   [
+    "Galactic-Center",
+    266.4150088,
+    -29.00611
+   ],
+   [
+    "Galactic-Plane-CVZ",
+    150.0,
+    -55.04
+   ],
+   [
+    "Galactic-Plane-crowded",
+    284.3916667,
+    0.17917
+   ],
+   [
+    "Galactic-Plane-crowded-2",
+    177.3375,
+    -62.08056
+   ]
+  ],
+  "title": "CAR-167: Crowded Field Guiding",
+  "pi": "Barclay, Thomas",
+  "category": "COM",
+  "subcategory": "WFI"
+ },
+ "1018": {
+  "targets": [
+   [
+    "LMC_CAR166_Step3",
+    80.3866667,
+    -69.56575
+   ],
+   [
+    "beta_Carinae_slew",
+    138.2999,
+    -69.7172
+   ],
+   [
+    "LMC_CAR166_Step1",
+    80.347375,
+    -69.55517
+   ]
+  ],
+  "title": "CAR 166: Crowded Field Time Series",
+  "pi": "Barclay, Thomas",
+  "category": "COM",
+  "subcategory": "WFI"
+ },
+ "1096": {
+  "targets": [
+   [
+    "Kepler-Field1",
+    294.3208333,
+    46.38833
+   ],
+   [
+    "EDFN",
+    268.0529,
+    64.781
+   ],
+   [
+    "42Peg",
+    340.3655029,
+    10.83136
+   ]
+  ],
+  "title": "CAR-927: MPA Cooldown Monitor",
+  "pi": "Barclay, Thomas",
+  "category": "COM",
+  "subcategory": "WFI"
+ },
+ "1085": {
+  "targets": [
+   [
+    "Vega",
+    279.234735,
+    38.78369
+   ],
+   [
+    "V-BM-Gem",
+    110.2458642,
+    24.99947
+   ],
+   [
+    "Sirius",
+    101.2871554,
+    -16.71612
+   ],
+   [
+    "beta-Car",
+    138.2999062,
+    -69.71721
+   ],
+   [
+    "gamma-Ret",
+    60.2241983,
+    -62.15928
+   ],
+   [
+    "R_Lep",
+    74.9014529,
+    -14.80625
+   ],
+   [
+    "V-BL-Ori",
+    96.3673925,
+    14.72199
+   ],
+   [
+    "V-X-Cnc",
+    133.8453412,
+    17.23127
+   ],
+   [
+    "V-U-Hya",
+    159.3886375,
+    -13.38454
+   ],
+   [
+    "HD-70138",
+    124.9295546,
+    -18.26468
+   ],
+   [
+    "HD-48664",
+    101.16957,
+    3.31634
+   ],
+   [
+    "Arcturus",
+    213.9153004,
+    19.18241
+   ]
+  ],
+  "title": "CAR opportunity: prism with very bright stars",
+  "pi": "Brandt, Timothy D",
+  "category": "COM",
+  "subcategory": "WFI"
+ },
+ "1097": {
+  "targets": [],
+  "title": "Parallels to CGI",
+  "pi": "Rhoads, James",
+  "category": "COM",
+  "subcategory": "WFI"
+ },
+ "1095": {
+  "targets": [
+   [
+    "COSMOS-1",
+    150.2505279,
+    2.22912
+   ],
+   [
+    "COSMOS-3",
+    150.3005279,
+    2.25912
+   ]
+  ],
+  "title": "CAR 926: HLIS PIT Pipeline Risk Reduction",
+  "pi": "Choi, Ami",
+  "category": "COM",
+  "subcategory": "WFI"
+ },
+ "1044": {
+  "targets": [
+   [
+    "WFSC_North01",
+    264.255,
+    73.125
+   ],
+   [
+    "WFSC_North02",
+    271.385,
+    66.375
+   ],
+   [
+    "WFSC_North03",
+    289.831,
+    68.625
+   ],
+   [
+    "WFSC_North04",
+    334.286,
+    77.625
+   ],
+   [
+    "WFSC_North05",
+    26.809,
+    73.125
+   ],
+   [
+    "WFSC_North06",
+    40.755,
+    70.875
+   ]
+  ],
+  "title": "CAR-203:Secondary Mirror Kinematics Calibration",
+  "pi": "Jurling, Alden",
+  "category": "COM",
+  "subcategory": "WFSC"
+ },
+ "1091": {
+  "targets": [
+   [
+    "COSMOS-1",
+    150.3405279,
+    2.19912
+   ],
+   [
+    "COSMOS-2",
+    150.2805279,
+    2.29912
+   ],
+   [
+    "COSMOS-3",
+    150.2405279,
+    2.36912
+   ]
+  ],
+  "title": "Early look HLWAS-Deep Grism",
+  "pi": "Mehta, Vihang",
+  "category": "COM",
+  "subcategory": "WFI"
+ },
+ "1098": {
+  "targets": [],
+  "title": "WFI parallels to CGI science campaigns",
+  "pi": "Rhoads, James",
+  "category": "ENG",
+  "subcategory": "WFI"
  }
 }

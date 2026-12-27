@@ -7,7 +7,10 @@
   "image": "1400_35.72-4.78_5.5.jpg",
   "target": "XMM-LSS",
   "target_deg": 0.03,
-  "image_size": 5.5
+  "image_size": 5.5,
+  "tags": [
+   "XMM-LSS"
+  ]
  },
  "1046_245.96+33.57": {
   "program": "1046",
@@ -17,7 +20,8 @@
   "image": "1046_245.96+33.57_1.5.jpg",
   "target": "Attitude4",
   "target_deg": 0.05,
-  "image_size": 1.5
+  "image_size": 1.5,
+  "tags": []
  },
  "1042_268.07+64.74": {
   "program": "1042",
@@ -27,7 +31,10 @@
   "image": "1042_268.07+64.74_2.0.jpg",
   "target": "EDFN",
   "target_deg": 0.04,
-  "image_size": 2.0
+  "image_size": 2.0,
+  "tags": [
+   "Euclid Deep Field North"
+  ]
  },
  "1012_268.79+65.28": {
   "program": "1012",
@@ -37,7 +44,10 @@
   "image": "1012_268.79+65.28_2.0.jpg",
   "target": "EDFN",
   "target_deg": 0.01,
-  "image_size": 2.0
+  "image_size": 2.0,
+  "tags": [
+   "Euclid Deep Field North"
+  ]
  },
  "1015_268.79+65.28": {
   "program": "1015",
@@ -47,37 +57,47 @@
   "image": "1015_268.79+65.28_2.0.jpg",
   "target": "EDFN",
   "target_deg": 0.01,
-  "image_size": 2.0
+  "image_size": 2.0,
+  "tags": [
+   "Euclid Deep Field North"
+  ]
  },
  "1009_165.78+71.30": {
   "program": "1009",
   "ra": 165.7818,
   "dec": 71.302,
-  "size": 1.5,
-  "image": "1009_165.78+71.30_1.5.jpg",
+  "size": 2.5,
+  "image": "1009_165.78+71.30_2.5.jpg",
   "target": "WD1057+719",
   "target_deg": 0.39,
-  "image_size": 1.5
+  "image_size": 2.5,
+  "tags": []
  },
  "1009_244.49+55.28": {
   "program": "1009",
   "ra": 244.4924,
   "dec": 55.2775,
-  "size": 1.5,
-  "image": "1009_244.49+55.28_1.5.jpg",
+  "size": 2.5,
+  "image": "1009_244.49+55.28_2.5.jpg",
   "target": "SNAP-2",
   "target_deg": 0.39,
-  "image_size": 1.5
+  "image_size": 2.5,
+  "tags": [
+   "ELAIS-N1"
+  ]
  },
  "1009_239.03+55.45": {
   "program": "1009",
   "ra": 239.0345,
   "dec": 55.4539,
-  "size": 1.5,
-  "image": "1009_239.03+55.45_1.5.jpg",
+  "size": 2.5,
+  "image": "1009_239.03+55.45_2.5.jpg",
   "target": "WDFS1557+55",
   "target_deg": 0.39,
-  "image_size": 1.5
+  "image_size": 2.5,
+  "tags": [
+   "ELAIS-N1"
+  ]
  },
  "1043_294.27+46.44": {
   "program": "1043",
@@ -87,16 +107,2191 @@
   "image": "1043_294.27+46.44_1.5.jpg",
   "target": "Kepler-Field1",
   "target_deg": 0.07,
-  "image_size": 1.5
+  "image_size": 1.5,
+  "tags": [
+   "Kepler field"
+  ]
  },
  "1009_254.36+34.06": {
   "program": "1009",
   "ra": 254.3575,
   "dec": 34.0594,
-  "size": 1.5,
-  "image": "1009_254.36+34.06_1.5.jpg",
+  "size": 2.5,
+  "image": "1009_254.36+34.06_2.5.jpg",
   "target": "WD1657+343",
   "target_deg": 0.39,
-  "image_size": 1.5
+  "image_size": 2.5,
+  "tags": []
+ },
+ "1035_264.44+73.21": {
+  "program": "1035",
+  "ra": 264.4366,
+  "dec": 73.2122,
+  "size": 1.5,
+  "image": "1035_264.44+73.21_1.5.jpg",
+  "target": "WFSC_North01",
+  "target_deg": 0.1,
+  "image_size": 1.5,
+  "tags": []
+ },
+ "1047_73.02-67.39": {
+  "program": "1047",
+  "ra": 73.0187,
+  "dec": -67.3893,
+  "size": 1.5,
+  "image": "1047_73.02-67.39_1.5.jpg",
+  "target": "LH-3",
+  "target_deg": 0.12,
+  "image_size": 1.5,
+  "tags": [
+   "LMC"
+  ]
+ },
+ "1047_80.28-69.59": {
+  "program": "1047",
+  "ra": 80.275,
+  "dec": -69.5887,
+  "size": 1.5,
+  "image": "1047_80.28-69.59_1.5.jpg",
+  "target": "SIAFUpdate",
+  "target_deg": 0.12,
+  "image_size": 1.5,
+  "tags": [
+   "LMC"
+  ]
+ },
+ "1028_80.28-69.59": {
+  "program": "1028",
+  "ra": 80.275,
+  "dec": -69.5887,
+  "size": 1.5,
+  "image": "1028_80.28-69.59_1.5.jpg",
+  "target": "SIAFUpdate",
+  "target_deg": 0.12,
+  "image_size": 1.5,
+  "tags": [
+   "LMC"
+  ]
+ },
+ "1020_229.45-3.63": {
+  "program": "1020",
+  "ra": 229.4498,
+  "dec": -3.6319,
+  "size": 1.5,
+  "image": "1020_229.45-3.63_1.5.jpg",
+  "target": null,
+  "target_deg": null,
+  "image_size": 1.5,
+  "tags": []
+ },
+ "1020_239.68+6.16": {
+  "program": "1020",
+  "ra": 239.6791,
+  "dec": 6.1612,
+  "size": 1.5,
+  "image": "1020_239.68+6.16_1.5.jpg",
+  "target": null,
+  "target_deg": null,
+  "image_size": 1.5,
+  "tags": []
+ },
+ "1054_268.08-29.24": {
+  "program": "1054",
+  "ra": 268.0791,
+  "dec": -29.2384,
+  "size": 5.5,
+  "image": "1054_268.08-29.24_5.5.jpg",
+  "target": "autumn-tile3-00",
+  "target_deg": 0.14,
+  "image_size": 5.5,
+  "tags": [
+   "Galactic bulge",
+   "Galactic plane"
+  ]
+ },
+ "1022_23.62-50.68": {
+  "program": "1022",
+  "ra": 23.6242,
+  "dec": -50.6818,
+  "size": 2.0,
+  "image": "1022_23.62-50.68_2.0.jpg",
+  "target": null,
+  "target_deg": null,
+  "image_size": 2.0,
+  "tags": []
+ },
+ "1022_25.30-52.03": {
+  "program": "1022",
+  "ra": 25.301,
+  "dec": -52.0339,
+  "size": 1.5,
+  "image": "1022_25.30-52.03_1.5.jpg",
+  "target": null,
+  "target_deg": null,
+  "image_size": 1.5,
+  "tags": []
+ },
+ "1028_73.12-67.35": {
+  "program": "1028",
+  "ra": 73.1151,
+  "dec": -67.3536,
+  "size": 1.5,
+  "image": "1028_73.12-67.35_1.5.jpg",
+  "target": "ContingencySparserField",
+  "target_deg": 0.07,
+  "image_size": 1.5,
+  "tags": [
+   "LMC"
+  ]
+ },
+ "1024_295.22+40.19": {
+  "program": "1024",
+  "ra": 295.2195,
+  "dec": 40.1918,
+  "size": 1.5,
+  "image": "1024_295.22+40.19_1.5.jpg",
+  "target": "NGC-6819",
+  "target_deg": 0.08,
+  "image_size": 1.5,
+  "tags": [
+   "Kepler field"
+  ]
+ },
+ "1022_206.98+49.54": {
+  "program": "1022",
+  "ra": 206.9843,
+  "dec": 49.5422,
+  "size": 3.0,
+  "image": "1022_206.98+49.54_3.0.jpg",
+  "target": null,
+  "target_deg": null,
+  "image_size": 3.0,
+  "tags": []
+ },
+ "1022_212.93+54.00": {
+  "program": "1022",
+  "ra": 212.9343,
+  "dec": 54.0011,
+  "size": 1.5,
+  "image": "1022_212.93+54.00_1.5.jpg",
+  "target": null,
+  "target_deg": null,
+  "image_size": 1.5,
+  "tags": []
+ },
+ "1022_219.13+57.59": {
+  "program": "1022",
+  "ra": 219.1311,
+  "dec": 57.593,
+  "size": 1.5,
+  "image": "1022_219.13+57.59_1.5.jpg",
+  "target": null,
+  "target_deg": null,
+  "image_size": 1.5,
+  "tags": []
+ },
+ "1022_226.60+60.82": {
+  "program": "1022",
+  "ra": 226.6014,
+  "dec": 60.8216,
+  "size": 1.5,
+  "image": "1022_226.60+60.82_1.5.jpg",
+  "target": null,
+  "target_deg": null,
+  "image_size": 1.5,
+  "tags": []
+ },
+ "1022_235.59+63.55": {
+  "program": "1022",
+  "ra": 235.5948,
+  "dec": 63.5522,
+  "size": 1.5,
+  "image": "1022_235.59+63.55_1.5.jpg",
+  "target": null,
+  "target_deg": null,
+  "image_size": 1.5,
+  "tags": []
+ },
+ "1022_246.23+65.62": {
+  "program": "1022",
+  "ra": 246.2262,
+  "dec": 65.6158,
+  "size": 1.5,
+  "image": "1022_246.23+65.62_1.5.jpg",
+  "target": null,
+  "target_deg": null,
+  "image_size": 1.5,
+  "tags": []
+ },
+ "1022_258.28+66.83": {
+  "program": "1022",
+  "ra": 258.2771,
+  "dec": 66.8326,
+  "size": 1.5,
+  "image": "1022_258.28+66.83_1.5.jpg",
+  "target": null,
+  "target_deg": null,
+  "image_size": 1.5,
+  "tags": []
+ },
+ "1022_271.06+67.07": {
+  "program": "1022",
+  "ra": 271.0551,
+  "dec": 67.0669,
+  "size": 1.5,
+  "image": "1022_271.06+67.07_1.5.jpg",
+  "target": null,
+  "target_deg": null,
+  "image_size": 1.5,
+  "tags": [
+   "Euclid Deep Field North"
+  ]
+ },
+ "1022_283.55+66.29": {
+  "program": "1022",
+  "ra": 283.553,
+  "dec": 66.2895,
+  "size": 1.5,
+  "image": "1022_283.55+66.29_1.5.jpg",
+  "target": null,
+  "target_deg": null,
+  "image_size": 1.5,
+  "tags": []
+ },
+ "1022_64.81-65.39": {
+  "program": "1022",
+  "ra": 64.8108,
+  "dec": -65.3882,
+  "size": 1.5,
+  "image": "1022_64.81-65.39_1.5.jpg",
+  "target": null,
+  "target_deg": null,
+  "image_size": 1.5,
+  "tags": []
+ },
+ "1022_54.40-63.22": {
+  "program": "1022",
+  "ra": 54.3957,
+  "dec": -63.2232,
+  "size": 1.5,
+  "image": "1022_54.40-63.22_1.5.jpg",
+  "target": null,
+  "target_deg": null,
+  "image_size": 1.5,
+  "tags": []
+ },
+ "1022_45.62-60.41": {
+  "program": "1022",
+  "ra": 45.6219,
+  "dec": -60.4135,
+  "size": 1.5,
+  "image": "1022_45.62-60.41_1.5.jpg",
+  "target": null,
+  "target_deg": null,
+  "image_size": 1.5,
+  "tags": []
+ },
+ "1022_38.35-57.12": {
+  "program": "1022",
+  "ra": 38.3456,
+  "dec": -57.1248,
+  "size": 1.5,
+  "image": "1022_38.35-57.12_1.5.jpg",
+  "target": null,
+  "target_deg": null,
+  "image_size": 1.5,
+  "tags": []
+ },
+ "1022_32.31-53.49": {
+  "program": "1022",
+  "ra": 32.3093,
+  "dec": -53.4875,
+  "size": 1.5,
+  "image": "1022_32.31-53.49_1.5.jpg",
+  "target": null,
+  "target_deg": null,
+  "image_size": 1.5,
+  "tags": []
+ },
+ "1022_26.54-48.95": {
+  "program": "1022",
+  "ra": 26.5405,
+  "dec": -48.9542,
+  "size": 1.5,
+  "image": "1022_26.54-48.95_1.5.jpg",
+  "target": null,
+  "target_deg": null,
+  "image_size": 1.5,
+  "tags": []
+ },
+ "1043_270.05+66.62": {
+  "program": "1043",
+  "ra": 270.0512,
+  "dec": 66.6167,
+  "size": 1.5,
+  "image": "1043_270.05+66.62_1.5.jpg",
+  "target": "CVZ-North",
+  "target_deg": 0.06,
+  "image_size": 1.5,
+  "tags": [
+   "Euclid Deep Field North"
+  ]
+ },
+ "1029_80.47-69.55": {
+  "program": "1029",
+  "ra": 80.4684,
+  "dec": -69.5468,
+  "size": 1.5,
+  "image": "1029_80.47-69.55_1.5.jpg",
+  "target": "WIM",
+  "target_deg": 0.05,
+  "image_size": 1.5,
+  "tags": [
+   "LMC"
+  ]
+ },
+ "1031_264.30+73.18": {
+  "program": "1031",
+  "ra": 264.2986,
+  "dec": 73.1787,
+  "size": 1.5,
+  "image": "1031_264.30+73.18_1.5.jpg",
+  "target": "WFSC_North01",
+  "target_deg": 0.06,
+  "image_size": 1.5,
+  "tags": []
+ },
+ "1048_272.54+65.53": {
+  "program": "1048",
+  "ra": 272.5421,
+  "dec": 65.5327,
+  "size": 3.5,
+  "image": "1048_272.54+65.53_3.5.jpg",
+  "target": "EDFN-4",
+  "target_deg": 0.06,
+  "image_size": 3.5,
+  "tags": [
+   "Euclid Deep Field North"
+  ]
+ },
+ "1048_271.32+66.76": {
+  "program": "1048",
+  "ra": 271.3228,
+  "dec": 66.7583,
+  "size": 1.5,
+  "image": "1048_271.32+66.76_1.5.jpg",
+  "target": "EDFN-5",
+  "target_deg": 0.07,
+  "image_size": 1.5,
+  "tags": [
+   "Euclid Deep Field North"
+  ]
+ },
+ "1052_88.31+15.80": {
+  "program": "1052",
+  "ra": 88.3093,
+  "dec": 15.8008,
+  "size": 1.5,
+  "image": "1052_88.31+15.80_1.5.jpg",
+  "target": "GD-71",
+  "target_deg": 0.21,
+  "image_size": 1.5,
+  "tags": [
+   "Galactic plane"
+  ]
+ },
+ "1052_254.47+34.36": {
+  "program": "1052",
+  "ra": 254.4701,
+  "dec": 34.3552,
+  "size": 1.5,
+  "image": "1052_254.47+34.36_1.5.jpg",
+  "target": "PG-1657+344",
+  "target_deg": 0.2,
+  "image_size": 1.5,
+  "tags": []
+ },
+ "1053_280.58-3.53": {
+  "program": "1053",
+  "ra": 280.5768,
+  "dec": -3.5255,
+  "size": 1.5,
+  "image": "1053_280.58-3.53_1.5.jpg",
+  "target": "Region-1",
+  "target_deg": 0.07,
+  "image_size": 1.5,
+  "tags": [
+   "Galactic plane"
+  ]
+ },
+ "1062_58.82-49.35": {
+  "program": "1062",
+  "ra": 58.816,
+  "dec": -49.355,
+  "size": 1.5,
+  "image": "1062_58.82-49.35_1.5.jpg",
+  "target": "EUCLID-SOUTH-DEEP",
+  "target_deg": 0.06,
+  "image_size": 1.5,
+  "tags": [
+   "Euclid Deep Field South"
+  ]
+ },
+ "1083_303.13-19.86": {
+  "program": "1083",
+  "ra": 303.1342,
+  "dec": -19.8619,
+  "size": 1.5,
+  "image": "1083_303.13-19.86_1.5.jpg",
+  "target": "Ecliptic-Plane-Pointing-01",
+  "target_deg": 0.07,
+  "image_size": 1.5,
+  "tags": []
+ },
+ "1084_264.22+73.17": {
+  "program": "1084",
+  "ra": 264.218,
+  "dec": 73.1701,
+  "size": 2.5,
+  "image": "1084_264.22+73.17_2.5.jpg",
+  "target": "WFSC_North01",
+  "target_deg": 0.05,
+  "image_size": 2.5,
+  "tags": []
+ },
+ "1034_268.87+65.35": {
+  "program": "1034",
+  "ra": 268.8674,
+  "dec": 65.3509,
+  "size": 1.5,
+  "image": "1034_268.87+65.35_1.5.jpg",
+  "target": "EDFNPRISM",
+  "target_deg": 0.06,
+  "image_size": 1.5,
+  "tags": [
+   "Euclid Deep Field North"
+  ]
+ },
+ "1053_278.94-10.14": {
+  "program": "1053",
+  "ra": 278.9355,
+  "dec": -10.1421,
+  "size": 2.5,
+  "image": "1053_278.94-10.14_2.5.jpg",
+  "target": "Region-4",
+  "target_deg": 0.49,
+  "image_size": 2.5,
+  "tags": [
+   "Galactic plane"
+  ]
+ },
+ "1053_283.74-2.03": {
+  "program": "1053",
+  "ra": 283.7397,
+  "dec": -2.031,
+  "size": 2.0,
+  "image": "1053_283.74-2.03_2.0.jpg",
+  "target": "Region-6",
+  "target_deg": 0.4,
+  "image_size": 2.0,
+  "tags": [
+   "Galactic plane"
+  ]
+ },
+ "1053_293.94+21.44": {
+  "program": "1053",
+  "ra": 293.9438,
+  "dec": 21.4368,
+  "size": 1.5,
+  "image": "1053_293.94+21.44_1.5.jpg",
+  "target": "Region-7",
+  "target_deg": 0.07,
+  "image_size": 1.5,
+  "tags": [
+   "Galactic plane"
+  ]
+ },
+ "1055_250.34+36.41": {
+  "program": "1055",
+  "ra": 250.3372,
+  "dec": 36.4125,
+  "size": 2.0,
+  "image": "1055_250.34+36.41_2.0.jpg",
+  "target": "MESSIER-013",
+  "target_deg": 0.08,
+  "image_size": 2.0,
+  "tags": []
+ },
+ "1022_91.44-61.35": {
+  "program": "1022",
+  "ra": 91.4417,
+  "dec": -61.3526,
+  "size": 1.5,
+  "image": "1022_91.44-61.35_1.5.jpg",
+  "target": null,
+  "target_deg": null,
+  "image_size": 1.5,
+  "tags": []
+ },
+ "1022_86.49-49.34": {
+  "program": "1022",
+  "ra": 86.4883,
+  "dec": -49.3378,
+  "size": 1.5,
+  "image": "1022_86.49-49.34_1.5.jpg",
+  "target": null,
+  "target_deg": null,
+  "image_size": 1.5,
+  "tags": []
+ },
+ "1022_69.82-60.89": {
+  "program": "1022",
+  "ra": 69.8178,
+  "dec": -60.8911,
+  "size": 1.5,
+  "image": "1022_69.82-60.89_1.5.jpg",
+  "target": null,
+  "target_deg": null,
+  "image_size": 1.5,
+  "tags": []
+ },
+ "1022_58.09-60.49": {
+  "program": "1022",
+  "ra": 58.0884,
+  "dec": -60.4904,
+  "size": 1.5,
+  "image": "1022_58.09-60.49_1.5.jpg",
+  "target": null,
+  "target_deg": null,
+  "image_size": 1.5,
+  "tags": []
+ },
+ "1022_50.90-57.14": {
+  "program": "1022",
+  "ra": 50.9002,
+  "dec": -57.1444,
+  "size": 1.5,
+  "image": "1022_50.90-57.14_1.5.jpg",
+  "target": null,
+  "target_deg": null,
+  "image_size": 1.5,
+  "tags": []
+ },
+ "1022_44.95-53.46": {
+  "program": "1022",
+  "ra": 44.9535,
+  "dec": -53.4601,
+  "size": 1.5,
+  "image": "1022_44.95-53.46_1.5.jpg",
+  "target": null,
+  "target_deg": null,
+  "image_size": 1.5,
+  "tags": []
+ },
+ "1022_39.98-49.53": {
+  "program": "1022",
+  "ra": 39.9806,
+  "dec": -49.531,
+  "size": 1.5,
+  "image": "1022_39.98-49.53_1.5.jpg",
+  "target": null,
+  "target_deg": null,
+  "image_size": 1.5,
+  "tags": []
+ },
+ "1022_35.37-45.00": {
+  "program": "1022",
+  "ra": 35.3712,
+  "dec": -45.0044,
+  "size": 1.5,
+  "image": "1022_35.37-45.00_1.5.jpg",
+  "target": null,
+  "target_deg": null,
+  "image_size": 1.5,
+  "tags": []
+ },
+ "1022_216.52+45.22": {
+  "program": "1022",
+  "ra": 216.5244,
+  "dec": 45.2157,
+  "size": 1.5,
+  "image": "1022_216.52+45.22_1.5.jpg",
+  "target": null,
+  "target_deg": null,
+  "image_size": 1.5,
+  "tags": []
+ },
+ "1022_221.16+49.74": {
+  "program": "1022",
+  "ra": 221.1555,
+  "dec": 49.7408,
+  "size": 1.5,
+  "image": "1022_221.16+49.74_1.5.jpg",
+  "target": null,
+  "target_deg": null,
+  "image_size": 1.5,
+  "tags": []
+ },
+ "1022_226.16+53.67": {
+  "program": "1022",
+  "ra": 226.1577,
+  "dec": 53.6668,
+  "size": 1.5,
+  "image": "1022_226.16+53.67_1.5.jpg",
+  "target": null,
+  "target_deg": null,
+  "image_size": 1.5,
+  "tags": []
+ },
+ "1022_232.15+57.35": {
+  "program": "1022",
+  "ra": 232.1464,
+  "dec": 57.3454,
+  "size": 1.5,
+  "image": "1022_232.15+57.35_1.5.jpg",
+  "target": null,
+  "target_deg": null,
+  "image_size": 1.5,
+  "tags": []
+ },
+ "1022_243.49+57.86": {
+  "program": "1022",
+  "ra": 243.4859,
+  "dec": 57.8633,
+  "size": 1.5,
+  "image": "1022_243.49+57.86_1.5.jpg",
+  "target": null,
+  "target_deg": null,
+  "image_size": 1.5,
+  "tags": []
+ },
+ "1022_255.82+55.98": {
+  "program": "1022",
+  "ra": 255.8156,
+  "dec": 55.978,
+  "size": 1.5,
+  "image": "1022_255.82+55.98_1.5.jpg",
+  "target": null,
+  "target_deg": null,
+  "image_size": 1.5,
+  "tags": []
+ },
+ "1022_265.11+56.31": {
+  "program": "1022",
+  "ra": 265.1111,
+  "dec": 56.3087,
+  "size": 1.5,
+  "image": "1022_265.11+56.31_1.5.jpg",
+  "target": null,
+  "target_deg": null,
+  "image_size": 1.5,
+  "tags": []
+ },
+ "1022_273.72+58.66": {
+  "program": "1022",
+  "ra": 273.7217,
+  "dec": 58.6591,
+  "size": 1.5,
+  "image": "1022_273.72+58.66_1.5.jpg",
+  "target": null,
+  "target_deg": null,
+  "image_size": 1.5,
+  "tags": []
+ },
+ "1028_264.35+73.18": {
+  "program": "1028",
+  "ra": 264.3486,
+  "dec": 73.1841,
+  "size": 2.0,
+  "image": "1028_264.35+73.18_2.0.jpg",
+  "target": "SIAFDeep8",
+  "target_deg": 0.07,
+  "image_size": 2.0,
+  "tags": []
+ },
+ "1054_266.88-29.04": {
+  "program": "1054",
+  "ra": 266.8821,
+  "dec": -29.0412,
+  "size": 5.0,
+  "image": "1054_266.88-29.04_5.0.jpg",
+  "target": "Gap_Fill_Center",
+  "target_deg": 0.03,
+  "image_size": 5.0,
+  "tags": [
+   "Galactic bulge",
+   "Galactic plane"
+  ]
+ },
+ "1083_83.85-5.43": {
+  "program": "1083",
+  "ra": 83.8497,
+  "dec": -5.427,
+  "size": 3.0,
+  "image": "1083_83.85-5.43_3.0.jpg",
+  "target": "NAME-Ori-Trapezium",
+  "target_deg": 0.05,
+  "image_size": 3.0,
+  "tags": []
+ },
+ "1028_83.79-5.44": {
+  "program": "1028",
+  "ra": 83.786,
+  "dec": -5.4442,
+  "size": 1.5,
+  "image": "1028_83.79-5.44_1.5.jpg",
+  "target": "Ori-Trapezium",
+  "target_deg": 0.07,
+  "image_size": 1.5,
+  "tags": []
+ },
+ "1035_80.49-69.56": {
+  "program": "1035",
+  "ra": 80.4934,
+  "dec": -69.5579,
+  "size": 1.5,
+  "image": "1035_80.49-69.56_1.5.jpg",
+  "target": "SIAF_Update",
+  "target_deg": 0.05,
+  "image_size": 1.5,
+  "tags": [
+   "LMC"
+  ]
+ },
+ "1086_312.21-20.01": {
+  "program": "1086",
+  "ra": 312.2052,
+  "dec": -20.0076,
+  "size": 5.0,
+  "image": "1086_312.21-20.01_5.0.jpg",
+  "target": "HCG-87",
+  "target_deg": 0.22,
+  "image_size": 5.0,
+  "tags": []
+ },
+ "1087_286.39+43.44": {
+  "program": "1087",
+  "ra": 286.3894,
+  "dec": 43.4404,
+  "size": 6.0,
+  "image": "1087_286.39+43.44_6.0.jpg",
+  "target": "KeplerModule8",
+  "target_deg": 0.91,
+  "image_size": 6.0,
+  "tags": [
+   "Kepler field"
+  ]
+ },
+ "1087_283.01+43.12": {
+  "program": "1087",
+  "ra": 283.0066,
+  "dec": 43.1215,
+  "size": 6.0,
+  "image": "1087_283.01+43.12_6.0.jpg",
+  "target": "KeplerModule2",
+  "target_deg": 0.86,
+  "image_size": 6.0,
+  "tags": [
+   "Kepler field"
+  ]
+ },
+ "1087_284.75+40.46": {
+  "program": "1087",
+  "ra": 284.7535,
+  "dec": 40.462,
+  "size": 3.5,
+  "image": "1087_284.75+40.46_3.5.jpg",
+  "target": "KeplerModule3",
+  "target_deg": 0.82,
+  "image_size": 3.5,
+  "tags": [
+   "Kepler field"
+  ]
+ },
+ "1087_284.50+46.15": {
+  "program": "1087",
+  "ra": 284.4995,
+  "dec": 46.1529,
+  "size": 6.0,
+  "image": "1087_284.50+46.15_6.0.jpg",
+  "target": "KeplerModule7",
+  "target_deg": 1.02,
+  "image_size": 6.0,
+  "tags": [
+   "Kepler field"
+  ]
+ },
+ "1087_291.81+43.80": {
+  "program": "1087",
+  "ra": 291.8089,
+  "dec": 43.8006,
+  "size": 6.0,
+  "image": "1087_291.81+43.80_6.0.jpg",
+  "target": "KeplerModule13",
+  "target_deg": 1.08,
+  "image_size": 6.0,
+  "tags": [
+   "Kepler field"
+  ]
+ },
+ "1087_294.30+41.54": {
+  "program": "1087",
+  "ra": 294.2964,
+  "dec": 41.5391,
+  "size": 5.5,
+  "image": "1087_294.30+41.54_5.5.jpg",
+  "target": "KeplerModule14",
+  "target_deg": 1.26,
+  "image_size": 5.5,
+  "tags": [
+   "Kepler field"
+  ]
+ },
+ "1087_296.23+45.90": {
+  "program": "1087",
+  "ra": 296.2301,
+  "dec": 45.8993,
+  "size": 6.0,
+  "image": "1087_296.23+45.90_6.0.jpg",
+  "target": "KeplerModule18",
+  "target_deg": 1.47,
+  "image_size": 6.0,
+  "tags": [
+   "Kepler field"
+  ]
+ },
+ "1087_292.15+46.62": {
+  "program": "1087",
+  "ra": 292.1486,
+  "dec": 46.6165,
+  "size": 6.0,
+  "image": "1087_292.15+46.62_6.0.jpg",
+  "target": "KeplerModule18",
+  "target_deg": 1.49,
+  "image_size": 6.0,
+  "tags": [
+   "Kepler field"
+  ]
+ },
+ "1087_290.66+50.29": {
+  "program": "1087",
+  "ra": 290.6551,
+  "dec": 50.2932,
+  "size": 5.5,
+  "image": "1087_290.66+50.29_5.5.jpg",
+  "target": "KeplerModule16",
+  "target_deg": 0.9,
+  "image_size": 5.5,
+  "tags": [
+   "Kepler field"
+  ]
+ },
+ "1033_268.81+65.36": {
+  "program": "1033",
+  "ra": 268.8128,
+  "dec": 65.3554,
+  "size": 2.5,
+  "image": "1033_268.81+65.36_2.5.jpg",
+  "target": "GRISM",
+  "target_deg": 0.07,
+  "image_size": 2.5,
+  "tags": [
+   "Euclid Deep Field North"
+  ]
+ },
+ "1093_88.31+15.79": {
+  "program": "1093",
+  "ra": 88.3053,
+  "dec": 15.7936,
+  "size": 1.5,
+  "image": "1093_88.31+15.79_1.5.jpg",
+  "target": "GD-71",
+  "target_deg": 0.21,
+  "image_size": 1.5,
+  "tags": [
+   "Galactic plane"
+  ]
+ },
+ "1093_254.47+34.30": {
+  "program": "1093",
+  "ra": 254.4663,
+  "dec": 34.3008,
+  "size": 1.5,
+  "image": "1093_254.47+34.30_1.5.jpg",
+  "target": "PG-1657+344",
+  "target_deg": 0.2,
+  "image_size": 1.5,
+  "tags": []
+ },
+ "1036_264.15+73.16": {
+  "program": "1036",
+  "ra": 264.1484,
+  "dec": 73.1596,
+  "size": 1.5,
+  "image": "1036_264.15+73.16_1.5.jpg",
+  "target": "WFSC_North01",
+  "target_deg": 0.05,
+  "image_size": 1.5,
+  "tags": []
+ },
+ "1088_264.15+73.16": {
+  "program": "1088",
+  "ra": 264.1484,
+  "dec": 73.1596,
+  "size": 1.5,
+  "image": "1088_264.15+73.16_1.5.jpg",
+  "target": "WFSC_North01",
+  "target_deg": 0.05,
+  "image_size": 1.5,
+  "tags": []
+ },
+ "1032_79.02-70.16": {
+  "program": "1032",
+  "ra": 79.0179,
+  "dec": -70.1605,
+  "size": 1.5,
+  "image": "1032_79.02-70.16_1.5.jpg",
+  "target": null,
+  "target_deg": null,
+  "image_size": 1.5,
+  "tags": [
+   "LMC"
+  ]
+ },
+ "1041_80.33-69.53": {
+  "program": "1041",
+  "ra": 80.327,
+  "dec": -69.5319,
+  "size": 1.5,
+  "image": "1041_80.33-69.53_1.5.jpg",
+  "target": "DFTEnable",
+  "target_deg": 0.07,
+  "image_size": 1.5,
+  "tags": [
+   "LMC"
+  ]
+ },
+ "1028_228.91+71.87": {
+  "program": "1028",
+  "ra": 228.9078,
+  "dec": 71.8653,
+  "size": 2.0,
+  "image": "1028_228.91+71.87_2.0.jpg",
+  "target": "-11-UMi",
+  "target_deg": 0.12,
+  "image_size": 2.0,
+  "tags": []
+ },
+ "1026_282.27+38.40": {
+  "program": "1026",
+  "ra": 282.2679,
+  "dec": 38.3972,
+  "size": 1.5,
+  "image": "1026_282.27+38.40_1.5.jpg",
+  "target": "Off-Vega",
+  "target_deg": 0.07,
+  "image_size": 1.5,
+  "tags": []
+ },
+ "1059_159.56-58.59": {
+  "program": "1059",
+  "ra": 159.5573,
+  "dec": -58.5872,
+  "size": 2.0,
+  "image": "1059_159.56-58.59_2.0.jpg",
+  "target": "Mosaic_Target",
+  "target_deg": 0.05,
+  "image_size": 2.0,
+  "tags": [
+   "Galactic plane"
+  ]
+ },
+ "1022_228.79+39.50": {
+  "program": "1022",
+  "ra": 228.7872,
+  "dec": 39.5038,
+  "size": 1.5,
+  "image": "1022_228.79+39.50_1.5.jpg",
+  "target": null,
+  "target_deg": null,
+  "image_size": 1.5,
+  "tags": []
+ },
+ "1008_80.32-69.51": {
+  "program": "1008",
+  "ra": 80.3151,
+  "dec": -69.5091,
+  "size": 2.0,
+  "image": "1008_80.32-69.51_2.0.jpg",
+  "target": "LMC-FIELD1",
+  "target_deg": 0.07,
+  "image_size": 2.0,
+  "tags": [
+   "LMC"
+  ]
+ },
+ "1049_150.20+2.23": {
+  "program": "1049",
+  "ra": 150.2043,
+  "dec": 2.2338,
+  "size": 1.5,
+  "image": "1049_150.20+2.23_1.5.jpg",
+  "target": "COSMOS",
+  "target_deg": 0.05,
+  "image_size": 1.5,
+  "tags": [
+   "COSMOS"
+  ]
+ },
+ "1020_156.49+9.96": {
+  "program": "1020",
+  "ra": 156.4886,
+  "dec": 9.955,
+  "size": 1.5,
+  "image": "1020_156.49+9.96_1.5.jpg",
+  "target": "high-zodi-near-sun",
+  "target_deg": 0.05,
+  "image_size": 1.5,
+  "tags": []
+ },
+ "1020_155.42+19.30": {
+  "program": "1020",
+  "ra": 155.4233,
+  "dec": 19.2952,
+  "size": 1.5,
+  "image": "1020_155.42+19.30_1.5.jpg",
+  "target": "high-zodi-moderate-sun",
+  "target_deg": 0.05,
+  "image_size": 1.5,
+  "tags": []
+ },
+ "1020_140.83+26.84": {
+  "program": "1020",
+  "ra": 140.8314,
+  "dec": 26.8374,
+  "size": 1.5,
+  "image": "1020_140.83+26.84_1.5.jpg",
+  "target": null,
+  "target_deg": null,
+  "image_size": 1.5,
+  "tags": []
+ },
+ "1020_228.69+39.68": {
+  "program": "1020",
+  "ra": 228.689,
+  "dec": 39.6802,
+  "size": 1.5,
+  "image": "1020_228.69+39.68_1.5.jpg",
+  "target": null,
+  "target_deg": null,
+  "image_size": 1.5,
+  "tags": []
+ },
+ "1020_304.60-29.86": {
+  "program": "1020",
+  "ra": 304.6006,
+  "dec": -29.8605,
+  "size": 1.5,
+  "image": "1020_304.60-29.86_1.5.jpg",
+  "target": null,
+  "target_deg": null,
+  "image_size": 1.5,
+  "tags": []
+ },
+ "1020_337.01-8.49": {
+  "program": "1020",
+  "ra": 337.0127,
+  "dec": -8.4858,
+  "size": 1.5,
+  "image": "1020_337.01-8.49_1.5.jpg",
+  "target": null,
+  "target_deg": null,
+  "image_size": 1.5,
+  "tags": []
+ },
+ "1020_247.54+74.94": {
+  "program": "1020",
+  "ra": 247.5406,
+  "dec": 74.9425,
+  "size": 1.5,
+  "image": "1020_247.54+74.94_1.5.jpg",
+  "target": null,
+  "target_deg": null,
+  "image_size": 1.5,
+  "tags": []
+ },
+ "1061_52.62-52.57": {
+  "program": "1061",
+  "ra": 52.6223,
+  "dec": -52.5713,
+  "size": 1.5,
+  "image": "1061_52.62-52.57_1.5.jpg",
+  "target": "Dither_target_center",
+  "target_deg": 0.05,
+  "image_size": 1.5,
+  "tags": []
+ },
+ "1009_120.06-10.79": {
+  "program": "1009",
+  "ra": 120.0596,
+  "dec": -10.7911,
+  "size": 2.0,
+  "image": "1009_120.06-10.79_2.0.jpg",
+  "target": "NGC2506-G31",
+  "target_deg": 0.0,
+  "image_size": 2.0,
+  "tags": []
+ },
+ "1009_74.57-56.67": {
+  "program": "1009",
+  "ra": 74.57,
+  "dec": -56.6696,
+  "size": 2.0,
+  "image": "1009_74.57-56.67_2.0.jpg",
+  "target": "WDFS0458-56",
+  "target_deg": 0.05,
+  "image_size": 2.0,
+  "tags": []
+ },
+ "1040_226.70+72.07": {
+  "program": "1040",
+  "ra": 226.7013,
+  "dec": 72.0747,
+  "size": 1.5,
+  "image": "1040_226.70+72.07_1.5.jpg",
+  "target": null,
+  "target_deg": null,
+  "image_size": 1.5,
+  "tags": []
+ },
+ "1016_204.71+70.28": {
+  "program": "1016",
+  "ra": 204.7137,
+  "dec": 70.2833,
+  "size": 2.0,
+  "image": "1016_204.71+70.28_2.0.jpg",
+  "target": "GRW+70-5824",
+  "target_deg": 0.0,
+  "image_size": 2.0,
+  "tags": []
+ },
+ "1016_140.34+81.72": {
+  "program": "1016",
+  "ra": 140.341,
+  "dec": 81.7214,
+  "size": 2.0,
+  "image": "1016_140.34+81.72_2.0.jpg",
+  "target": "AGK+81-266",
+  "target_deg": 0.0,
+  "image_size": 2.0,
+  "tags": []
+ },
+ "1087_287.87+38.19": {
+  "program": "1087",
+  "ra": 287.8736,
+  "dec": 38.1927,
+  "size": 6.0,
+  "image": "1087_287.87+38.19_6.0.jpg",
+  "target": "KeplerModule4",
+  "target_deg": 1.29,
+  "image_size": 6.0,
+  "tags": [
+   "Kepler field"
+  ]
+ },
+ "1087_292.93+37.43": {
+  "program": "1087",
+  "ra": 292.9348,
+  "dec": 37.4267,
+  "size": 6.0,
+  "image": "1087_292.93+37.43_6.0.jpg",
+  "target": "KeplerModule10",
+  "target_deg": 1.29,
+  "image_size": 6.0,
+  "tags": [
+   "Kepler field"
+  ]
+ },
+ "1087_291.40+39.64": {
+  "program": "1087",
+  "ra": 291.3989,
+  "dec": 39.6405,
+  "size": 6.0,
+  "image": "1087_291.40+39.64_6.0.jpg",
+  "target": "KeplerModule10",
+  "target_deg": 1.49,
+  "image_size": 6.0,
+  "tags": [
+   "Kepler field"
+  ]
+ },
+ "1087_288.69+41.49": {
+  "program": "1087",
+  "ra": 288.6857,
+  "dec": 41.4941,
+  "size": 2.5,
+  "image": "1087_288.69+41.49_2.5.jpg",
+  "target": "KeplerModule9",
+  "target_deg": 1.16,
+  "image_size": 2.5,
+  "tags": [
+   "Kepler field"
+  ]
+ },
+ "1087_286.63+48.73": {
+  "program": "1087",
+  "ra": 286.6276,
+  "dec": 48.7303,
+  "size": 6.0,
+  "image": "1087_286.63+48.73_6.0.jpg",
+  "target": "KeplerModule11",
+  "target_deg": 0.67,
+  "image_size": 6.0,
+  "tags": [
+   "Kepler field"
+  ]
+ },
+ "1087_281.36+48.06": {
+  "program": "1087",
+  "ra": 281.3597,
+  "dec": 48.0615,
+  "size": 3.5,
+  "image": "1087_281.36+48.06_3.5.jpg",
+  "target": "KeplerModule6",
+  "target_deg": 0.98,
+  "image_size": 3.5,
+  "tags": [
+   "Kepler field"
+  ]
+ },
+ "1087_287.99+45.74": {
+  "program": "1087",
+  "ra": 287.9869,
+  "dec": 45.7385,
+  "size": 2.5,
+  "image": "1087_287.99+45.74_2.5.jpg",
+  "target": "KeplerModule12",
+  "target_deg": 1.17,
+  "image_size": 2.5,
+  "tags": [
+   "Kepler field"
+  ]
+ },
+ "1087_296.09+38.90": {
+  "program": "1087",
+  "ra": 296.0873,
+  "dec": 38.9019,
+  "size": 5.5,
+  "image": "1087_296.09+38.90_5.5.jpg",
+  "target": "KeplerModule15",
+  "target_deg": 1.29,
+  "image_size": 5.5,
+  "tags": [
+   "Kepler field"
+  ]
+ },
+ "1087_299.37+40.29": {
+  "program": "1087",
+  "ra": 299.3742,
+  "dec": 40.2908,
+  "size": 6.0,
+  "image": "1087_299.37+40.29_6.0.jpg",
+  "target": "KeplerModule20",
+  "target_deg": 1.29,
+  "image_size": 6.0,
+  "tags": [
+   "Kepler field"
+  ]
+ },
+ "1087_296.19+43.43": {
+  "program": "1087",
+  "ra": 296.1865,
+  "dec": 43.4274,
+  "size": 5.0,
+  "image": "1087_296.19+43.43_5.0.jpg",
+  "target": "KeplerModule19",
+  "target_deg": 0.11,
+  "image_size": 5.0,
+  "tags": [
+   "Kepler field"
+  ]
+ },
+ "1087_296.81+48.65": {
+  "program": "1087",
+  "ra": 296.8103,
+  "dec": 48.6499,
+  "size": 6.0,
+  "image": "1087_296.81+48.65_6.0.jpg",
+  "target": "KeplerModule23",
+  "target_deg": 1.4,
+  "image_size": 6.0,
+  "tags": [
+   "Kepler field"
+  ]
+ },
+ "1087_295.05+50.93": {
+  "program": "1087",
+  "ra": 295.0534,
+  "dec": 50.9272,
+  "size": 3.5,
+  "image": "1087_295.05+50.93_3.5.jpg",
+  "target": "KeplerModule22",
+  "target_deg": 1.11,
+  "image_size": 3.5,
+  "tags": [
+   "Kepler field"
+  ]
+ },
+ "1087_301.26+44.70": {
+  "program": "1087",
+  "ra": 301.2553,
+  "dec": 44.7028,
+  "size": 4.0,
+  "image": "1087_301.26+44.70_4.0.jpg",
+  "target": "KeplerModule24",
+  "target_deg": 1.16,
+  "image_size": 4.0,
+  "tags": [
+   "Kepler field"
+  ]
+ },
+ "1089_55.57-47.33": {
+  "program": "1089",
+  "ra": 55.5741,
+  "dec": -47.3308,
+  "size": 1.5,
+  "image": "1089_55.57-47.33_1.5.jpg",
+  "target": "NGC_1433",
+  "target_deg": 0.12,
+  "image_size": 1.5,
+  "tags": []
+ },
+ "1089_13.67-37.67": {
+  "program": "1089",
+  "ra": 13.6655,
+  "dec": -37.6745,
+  "size": 1.5,
+  "image": "1089_13.67-37.67_1.5.jpg",
+  "target": "SculptorPinwheel",
+  "target_deg": 0.05,
+  "image_size": 1.5,
+  "tags": []
+ },
+ "1037_264.18+73.17": {
+  "program": "1037",
+  "ra": 264.1823,
+  "dec": 73.1711,
+  "size": 1.5,
+  "image": "1037_264.18+73.17_1.5.jpg",
+  "target": "WFSC_North01",
+  "target_deg": 0.05,
+  "image_size": 1.5,
+  "tags": []
+ },
+ "1033_264.14+73.18": {
+  "program": "1033",
+  "ra": 264.1418,
+  "dec": 73.1815,
+  "size": 1.5,
+  "image": "1033_264.14+73.18_1.5.jpg",
+  "target": "SIAFDeep8",
+  "target_deg": 0.07,
+  "image_size": 1.5,
+  "tags": []
+ },
+ "1013_204.72+70.28": {
+  "program": "1013",
+  "ra": 204.7154,
+  "dec": 70.2837,
+  "size": 2.0,
+  "image": "1013_204.72+70.28_2.0.jpg",
+  "target": "GRW+70-5824",
+  "target_deg": 0.0,
+  "image_size": 2.0,
+  "tags": []
+ },
+ "1013_140.36+81.69": {
+  "program": "1013",
+  "ra": 140.3616,
+  "dec": 81.6913,
+  "size": 2.0,
+  "image": "1013_140.36+81.69_2.0.jpg",
+  "target": "AGK+81-266",
+  "target_deg": 0.03,
+  "image_size": 2.0,
+  "tags": []
+ },
+ "1028_138.21-69.77": {
+  "program": "1028",
+  "ra": 138.2056,
+  "dec": -69.7738,
+  "size": 1.5,
+  "image": "1028_138.21-69.77_1.5.jpg",
+  "target": "CGI1059",
+  "target_deg": 0.07,
+  "image_size": 1.5,
+  "tags": []
+ },
+ "1023_206.53+49.17": {
+  "program": "1023",
+  "ra": 206.5305,
+  "dec": 49.1745,
+  "size": 2.0,
+  "image": "1023_206.53+49.17_2.0.jpg",
+  "target": "SCA14_horizontal_002",
+  "target_deg": 0.05,
+  "image_size": 2.0,
+  "tags": []
+ },
+ "1023_219.34+54.09": {
+  "program": "1023",
+  "ra": 219.3377,
+  "dec": 54.0888,
+  "size": 1.5,
+  "image": "1023_219.34+54.09_1.5.jpg",
+  "target": "SCA14_cen_005",
+  "target_deg": 0.21,
+  "image_size": 1.5,
+  "tags": []
+ },
+ "1006_80.31-69.51": {
+  "program": "1006",
+  "ra": 80.3131,
+  "dec": -69.5073,
+  "size": 2.0,
+  "image": "1006_80.31-69.51_2.0.jpg",
+  "target": "RATF",
+  "target_deg": 0.07,
+  "image_size": 2.0,
+  "tags": [
+   "LMC"
+  ]
+ },
+ "1060_50.67-37.24": {
+  "program": "1060",
+  "ra": 50.6673,
+  "dec": -37.2384,
+  "size": 1.5,
+  "image": "1060_50.67-37.24_1.5.jpg",
+  "target": "Dither_Target",
+  "target_deg": 0.06,
+  "image_size": 1.5,
+  "tags": []
+ },
+ "1023_58.06-58.70": {
+  "program": "1023",
+  "ra": 58.0622,
+  "dec": -58.705,
+  "size": 5.0,
+  "image": "1023_58.06-58.70_5.0.jpg",
+  "target": "SCAN_ROGUEPATH_035",
+  "target_deg": 0.12,
+  "image_size": 5.0,
+  "tags": []
+ },
+ "1023_55.95-64.76": {
+  "program": "1023",
+  "ra": 55.9453,
+  "dec": -64.7612,
+  "size": 1.5,
+  "image": "1023_55.95-64.76_1.5.jpg",
+  "target": "OUT_pos_1_b_014",
+  "target_deg": 0.07,
+  "image_size": 1.5,
+  "tags": []
+ },
+ "1023_64.60-67.95": {
+  "program": "1023",
+  "ra": 64.5973,
+  "dec": -67.9454,
+  "size": 1.5,
+  "image": "1023_64.60-67.95_1.5.jpg",
+  "target": "OUT_pos_1_c_015",
+  "target_deg": 0.07,
+  "image_size": 1.5,
+  "tags": [
+   "LMC"
+  ]
+ },
+ "1023_80.41-64.46": {
+  "program": "1023",
+  "ra": 80.4054,
+  "dec": -64.4645,
+  "size": 1.5,
+  "image": "1023_80.41-64.46_1.5.jpg",
+  "target": "OUT_pos_1_d_016",
+  "target_deg": 0.07,
+  "image_size": 1.5,
+  "tags": [
+   "LMC"
+  ]
+ },
+ "1023_79.46-59.61": {
+  "program": "1023",
+  "ra": 79.4628,
+  "dec": -59.6119,
+  "size": 1.5,
+  "image": "1023_79.46-59.61_1.5.jpg",
+  "target": "OUT_pos_1_e_017",
+  "target_deg": 0.07,
+  "image_size": 1.5,
+  "tags": []
+ },
+ "1023_67.82-55.94": {
+  "program": "1023",
+  "ra": 67.8159,
+  "dec": -55.9411,
+  "size": 1.5,
+  "image": "1023_67.82-55.94_1.5.jpg",
+  "target": "OUT_pos_1_f_018",
+  "target_deg": 0.07,
+  "image_size": 1.5,
+  "tags": []
+ },
+ "1023_55.26-62.74": {
+  "program": "1023",
+  "ra": 55.2627,
+  "dec": -62.7365,
+  "size": 3.0,
+  "image": "1023_55.26-62.74_3.0.jpg",
+  "target": "OUT_pos_2_b_020",
+  "target_deg": 0.18,
+  "image_size": 3.0,
+  "tags": []
+ },
+ "1023_67.22-60.69": {
+  "program": "1023",
+  "ra": 67.2232,
+  "dec": -60.6851,
+  "size": 1.5,
+  "image": "1023_67.22-60.69_1.5.jpg",
+  "target": "OUT_pos_3_a_021",
+  "target_deg": 0.07,
+  "image_size": 1.5,
+  "tags": []
+ },
+ "1023_66.61-63.27": {
+  "program": "1023",
+  "ra": 66.6058,
+  "dec": -63.2682,
+  "size": 1.5,
+  "image": "1023_66.61-63.27_1.5.jpg",
+  "target": "OUT_pos_3_b_022",
+  "target_deg": 0.07,
+  "image_size": 1.5,
+  "tags": []
+ },
+ "1023_95.91-52.71": {
+  "program": "1023",
+  "ra": 95.9144,
+  "dec": -52.7126,
+  "size": 1.5,
+  "image": "1023_95.91-52.71_1.5.jpg",
+  "target": "IN_pos_4_b_024",
+  "target_deg": 0.1,
+  "image_size": 1.5,
+  "tags": []
+ },
+ "1023_86.21-50.17": {
+  "program": "1023",
+  "ra": 86.206,
+  "dec": -50.1741,
+  "size": 1.5,
+  "image": "1023_86.21-50.17_1.5.jpg",
+  "target": "SCAN_RCHANNEL_027",
+  "target_deg": 0.07,
+  "image_size": 1.5,
+  "tags": []
+ },
+ "1023_55.76-60.92": {
+  "program": "1023",
+  "ra": 55.7568,
+  "dec": -60.9226,
+  "size": 2.0,
+  "image": "1023_55.76-60.92_2.0.jpg",
+  "target": "SCAN_ROGUEPATH_047",
+  "target_deg": 0.16,
+  "image_size": 2.0,
+  "tags": []
+ },
+ "1023_69.14-61.99": {
+  "program": "1023",
+  "ra": 69.1402,
+  "dec": -61.9909,
+  "size": 1.5,
+  "image": "1023_69.14-61.99_1.5.jpg",
+  "target": "SCAN_DRAGON2_075",
+  "target_deg": 0.06,
+  "image_size": 1.5,
+  "tags": []
+ },
+ "1022_249.27+49.90": {
+  "program": "1022",
+  "ra": 249.269,
+  "dec": 49.8993,
+  "size": 6.0,
+  "image": "1022_249.27+49.90_6.0.jpg",
+  "target": "Target_01",
+  "target_deg": 0.61,
+  "image_size": 6.0,
+  "tags": []
+ },
+ "1022_247.21+46.59": {
+  "program": "1022",
+  "ra": 247.2125,
+  "dec": 46.587,
+  "size": 4.0,
+  "image": "1022_247.21+46.59_4.0.jpg",
+  "target": "Target_10",
+  "target_deg": 0.53,
+  "image_size": 4.0,
+  "tags": []
+ },
+ "1092_137.85-70.54": {
+  "program": "1092",
+  "ra": 137.8473,
+  "dec": -70.5381,
+  "size": 1.5,
+  "image": "1092_137.85-70.54_1.5.jpg",
+  "target": null,
+  "target_deg": null,
+  "image_size": 1.5,
+  "tags": []
+ },
+ "1017_14.02-70.32": {
+  "program": "1017",
+  "ra": 14.0221,
+  "dec": -70.3237,
+  "size": 2.0,
+  "image": "1017_14.02-70.32_2.0.jpg",
+  "target": "SMC-SMP-20",
+  "target_deg": 0.0,
+  "image_size": 2.0,
+  "tags": [
+   "SMC"
+  ]
+ },
+ "1024_68.17-61.58": {
+  "program": "1024",
+  "ra": 68.1721,
+  "dec": -61.576,
+  "size": 1.5,
+  "image": "1024_68.17-61.58_1.5.jpg",
+  "target": "ABELL-3266",
+  "target_deg": 0.2,
+  "image_size": 1.5,
+  "tags": []
+ },
+ "1007_294.21+46.44": {
+  "program": "1007",
+  "ra": 294.2076,
+  "dec": 46.4388,
+  "size": 2.0,
+  "image": "1007_294.21+46.44_2.0.jpg",
+  "target": "Kepler-Field1",
+  "target_deg": 0.09,
+  "image_size": 2.0,
+  "tags": [
+   "Kepler field"
+  ]
+ },
+ "1014_13.63-70.41": {
+  "program": "1014",
+  "ra": 13.6253,
+  "dec": -70.4076,
+  "size": 2.5,
+  "image": "1014_13.63-70.41_2.5.jpg",
+  "target": "SMC-SMP-20",
+  "target_deg": 0.16,
+  "image_size": 2.5,
+  "tags": [
+   "SMC"
+  ]
+ },
+ "1019_177.73-62.05": {
+  "program": "1019",
+  "ra": 177.7293,
+  "dec": -62.053,
+  "size": 1.5,
+  "image": "1019_177.73-62.05_1.5.jpg",
+  "target": "Galactic-Plane-crowded-2",
+  "target_deg": 0.19,
+  "image_size": 1.5,
+  "tags": [
+   "Galactic plane"
+  ]
+ },
+ "1089_138.15-69.75": {
+  "program": "1089",
+  "ra": 138.1457,
+  "dec": -69.7549,
+  "size": 1.5,
+  "image": "1089_138.15-69.75_1.5.jpg",
+  "target": "beta-Car",
+  "target_deg": 0.07,
+  "image_size": 1.5,
+  "tags": []
+ },
+ "1018_80.20-69.56": {
+  "program": "1018",
+  "ra": 80.1997,
+  "dec": -69.5615,
+  "size": 1.5,
+  "image": "1018_80.20-69.56_1.5.jpg",
+  "target": "LMC_CAR166_Step1",
+  "target_deg": 0.05,
+  "image_size": 1.5,
+  "tags": [
+   "LMC"
+  ]
+ },
+ "1018_138.15-69.75": {
+  "program": "1018",
+  "ra": 138.1459,
+  "dec": -69.755,
+  "size": 1.5,
+  "image": "1018_138.15-69.75_1.5.jpg",
+  "target": "beta_Carinae_slew",
+  "target_deg": 0.07,
+  "image_size": 1.5,
+  "tags": []
+ },
+ "1096_267.87+64.74": {
+  "program": "1096",
+  "ra": 267.8736,
+  "dec": 64.7444,
+  "size": 2.0,
+  "image": "1096_267.87+64.74_2.0.jpg",
+  "target": "EDFN",
+  "target_deg": 0.08,
+  "image_size": 2.0,
+  "tags": [
+   "Euclid Deep Field North"
+  ]
+ },
+ "1028_267.99+64.84": {
+  "program": "1028",
+  "ra": 267.9879,
+  "dec": 64.8402,
+  "size": 1.5,
+  "image": "1028_267.99+64.84_1.5.jpg",
+  "target": "EDFN",
+  "target_deg": 0.07,
+  "image_size": 1.5,
+  "tags": [
+   "Euclid Deep Field North"
+  ]
+ },
+ "1020_316.35-7.18": {
+  "program": "1020",
+  "ra": 316.3466,
+  "dec": -7.181,
+  "size": 1.5,
+  "image": "1020_316.35-7.18_1.5.jpg",
+  "target": "ZodiSweep1",
+  "target_deg": 0.05,
+  "image_size": 1.5,
+  "tags": []
+ },
+ "1020_317.94-11.61": {
+  "program": "1020",
+  "ra": 317.9445,
+  "dec": -11.6061,
+  "size": 1.5,
+  "image": "1020_317.94-11.61_1.5.jpg",
+  "target": "ZodiSweep2",
+  "target_deg": 0.05,
+  "image_size": 1.5,
+  "tags": []
+ },
+ "1020_319.46-16.07": {
+  "program": "1020",
+  "ra": 319.4561,
+  "dec": -16.0684,
+  "size": 1.5,
+  "image": "1020_319.46-16.07_1.5.jpg",
+  "target": "ZodiSweep3",
+  "target_deg": 0.05,
+  "image_size": 1.5,
+  "tags": []
+ },
+ "1020_320.89-20.56": {
+  "program": "1020",
+  "ra": 320.8946,
+  "dec": -20.563,
+  "size": 1.5,
+  "image": "1020_320.89-20.56_1.5.jpg",
+  "target": "ZodiSweep4",
+  "target_deg": 0.05,
+  "image_size": 1.5,
+  "tags": []
+ },
+ "1020_322.27-25.09": {
+  "program": "1020",
+  "ra": 322.2721,
+  "dec": -25.0857,
+  "size": 1.5,
+  "image": "1020_322.27-25.09_1.5.jpg",
+  "target": "ZodiSweep5",
+  "target_deg": 0.05,
+  "image_size": 1.5,
+  "tags": []
+ },
+ "1020_323.60-29.63": {
+  "program": "1020",
+  "ra": 323.6,
+  "dec": -29.6327,
+  "size": 1.5,
+  "image": "1020_323.60-29.63_1.5.jpg",
+  "target": "ZodiSweep6",
+  "target_deg": 0.05,
+  "image_size": 1.5,
+  "tags": []
+ },
+ "1020_324.89-34.20": {
+  "program": "1020",
+  "ra": 324.8895,
+  "dec": -34.201,
+  "size": 1.5,
+  "image": "1020_324.89-34.20_1.5.jpg",
+  "target": "ZodiSweep7",
+  "target_deg": 0.05,
+  "image_size": 1.5,
+  "tags": []
+ },
+ "1020_326.15-38.79": {
+  "program": "1020",
+  "ra": 326.1519,
+  "dec": -38.7875,
+  "size": 1.5,
+  "image": "1020_326.15-38.79_1.5.jpg",
+  "target": "ZodiSweep8",
+  "target_deg": 0.05,
+  "image_size": 1.5,
+  "tags": []
+ },
+ "1020_327.40-43.39": {
+  "program": "1020",
+  "ra": 327.3999,
+  "dec": -43.3899,
+  "size": 1.5,
+  "image": "1020_327.40-43.39_1.5.jpg",
+  "target": "ZodiSweep9",
+  "target_deg": 0.05,
+  "image_size": 1.5,
+  "tags": []
+ },
+ "1020_328.65-48.01": {
+  "program": "1020",
+  "ra": 328.648,
+  "dec": -48.0059,
+  "size": 1.5,
+  "image": "1020_328.65-48.01_1.5.jpg",
+  "target": "ZodiSweep10",
+  "target_deg": 0.05,
+  "image_size": 1.5,
+  "tags": []
+ },
+ "1085_279.23+38.77": {
+  "program": "1085",
+  "ra": 279.2299,
+  "dec": 38.775,
+  "size": 2.0,
+  "image": "1085_279.23+38.77_2.0.jpg",
+  "target": "Vega",
+  "target_deg": 0.01,
+  "image_size": 2.0,
+  "tags": []
+ },
+ "1085_159.40-13.39": {
+  "program": "1085",
+  "ra": 159.4008,
+  "dec": -13.388,
+  "size": 2.0,
+  "image": "1085_159.40-13.39_2.0.jpg",
+  "target": "V-U-Hya",
+  "target_deg": 0.01,
+  "image_size": 2.0,
+  "tags": []
+ },
+ "1097_226.79+71.61": {
+  "program": "1097",
+  "ra": 226.7906,
+  "dec": 71.6057,
+  "size": 1.5,
+  "image": "1097_226.79+71.61_1.5.jpg",
+  "target": null,
+  "target_deg": null,
+  "image_size": 1.5,
+  "tags": []
+ },
+ "1097_136.43-70.26": {
+  "program": "1097",
+  "ra": 136.4348,
+  "dec": -70.2573,
+  "size": 1.5,
+  "image": "1097_136.43-70.26_1.5.jpg",
+  "target": null,
+  "target_deg": null,
+  "image_size": 1.5,
+  "tags": []
+ },
+ "1097_273.99+66.74": {
+  "program": "1097",
+  "ra": 273.9891,
+  "dec": 66.7445,
+  "size": 1.5,
+  "image": "1097_273.99+66.74_1.5.jpg",
+  "target": null,
+  "target_deg": null,
+  "image_size": 1.5,
+  "tags": [
+   "Euclid Deep Field North"
+  ]
+ },
+ "1097_269.58+64.79": {
+  "program": "1097",
+  "ra": 269.5754,
+  "dec": 64.7901,
+  "size": 3.5,
+  "image": "1097_269.58+64.79_3.5.jpg",
+  "target": null,
+  "target_deg": null,
+  "image_size": 3.5,
+  "tags": [
+   "Euclid Deep Field North"
+  ]
+ },
+ "1097_269.02+61.04": {
+  "program": "1097",
+  "ra": 269.0248,
+  "dec": 61.0448,
+  "size": 1.5,
+  "image": "1097_269.02+61.04_1.5.jpg",
+  "target": null,
+  "target_deg": null,
+  "image_size": 1.5,
+  "tags": []
+ },
+ "1097_78.16-69.53": {
+  "program": "1097",
+  "ra": 78.1583,
+  "dec": -69.5343,
+  "size": 1.5,
+  "image": "1097_78.16-69.53_1.5.jpg",
+  "target": null,
+  "target_deg": null,
+  "image_size": 1.5,
+  "tags": [
+   "LMC"
+  ]
+ },
+ "1097_69.48-37.03": {
+  "program": "1097",
+  "ra": 69.4771,
+  "dec": -37.0286,
+  "size": 1.5,
+  "image": "1097_69.48-37.03_1.5.jpg",
+  "target": null,
+  "target_deg": null,
+  "image_size": 1.5,
+  "tags": []
+ },
+ "1095_150.38+2.28": {
+  "program": "1095",
+  "ra": 150.3783,
+  "dec": 2.2751,
+  "size": 2.0,
+  "image": "1095_150.38+2.28_2.0.jpg",
+  "target": "COSMOS-3",
+  "target_deg": 0.08,
+  "image_size": 2.0,
+  "tags": [
+   "COSMOS"
+  ]
+ },
+ "1022_216.35-87.17": {
+  "program": "1022",
+  "ra": 216.3475,
+  "dec": -87.1746,
+  "size": 1.5,
+  "image": "1022_216.35-87.17_1.5.jpg",
+  "target": "RollTarget",
+  "target_deg": 0.07,
+  "image_size": 1.5,
+  "tags": []
+ },
+ "1044_264.06+73.16": {
+  "program": "1044",
+  "ra": 264.0557,
+  "dec": 73.1555,
+  "size": 1.5,
+  "image": "1044_264.06+73.16_1.5.jpg",
+  "target": "WFSC_North01",
+  "target_deg": 0.07,
+  "image_size": 1.5,
+  "tags": []
+ },
+ "1046_340.25+11.65": {
+  "program": "1046",
+  "ra": 340.2473,
+  "dec": 11.6453,
+  "size": 1.5,
+  "image": "1046_340.25+11.65_1.5.jpg",
+  "target": "Attitude1",
+  "target_deg": 0.05,
+  "image_size": 1.5,
+  "tags": []
+ },
+ "1046_65.28+77.35": {
+  "program": "1046",
+  "ra": 65.2819,
+  "dec": 77.351,
+  "size": 1.5,
+  "image": "1046_65.28+77.35_1.5.jpg",
+  "target": "Attitude2",
+  "target_deg": 0.05,
+  "image_size": 1.5,
+  "tags": []
+ },
+ "1091_150.33+2.28": {
+  "program": "1091",
+  "ra": 150.3333,
+  "dec": 2.2843,
+  "size": 2.5,
+  "image": "1091_150.33+2.28_2.5.jpg",
+  "target": "COSMOS-2",
+  "target_deg": 0.05,
+  "image_size": 2.5,
+  "tags": [
+   "COSMOS"
+  ]
+ },
+ "1009_53.14-27.86": {
+  "program": "1009",
+  "ra": 53.1373,
+  "dec": -27.8646,
+  "size": 2.0,
+  "image": "1009_53.14-27.86_2.0.jpg",
+  "target": "C26202",
+  "target_deg": 0.0,
+  "image_size": 2.0,
+  "tags": [
+   "Euclid Deep Field Fornax"
+  ]
+ },
+ "1089_83.95-69.00": {
+  "program": "1089",
+  "ra": 83.9459,
+  "dec": -68.9988,
+  "size": 2.5,
+  "image": "1089_83.95-69.00_2.5.jpg",
+  "target": "Tarantula_Nebula",
+  "target_deg": 0.27,
+  "image_size": 2.5,
+  "tags": [
+   "LMC"
+  ]
+ },
+ "1089_180.49-18.92": {
+  "program": "1089",
+  "ra": 180.4873,
+  "dec": -18.9152,
+  "size": 1.5,
+  "image": "1089_180.49-18.92_1.5.jpg",
+  "target": "NGC_4038_4039_Antennae",
+  "target_deg": 0.05,
+  "image_size": 1.5,
+  "tags": []
+ },
+ "1089_202.47+47.15": {
+  "program": "1089",
+  "ra": 202.471,
+  "dec": 47.1452,
+  "size": 1.5,
+  "image": "1089_202.47+47.15_1.5.jpg",
+  "target": "M51",
+  "target_deg": 0.05,
+  "image_size": 1.5,
+  "tags": []
+ },
+ "1028_202.38+47.17": {
+  "program": "1028",
+  "ra": 202.3812,
+  "dec": 47.1696,
+  "size": 1.5,
+  "image": "1028_202.38+47.17_1.5.jpg",
+  "target": "M51",
+  "target_deg": 0.07,
+  "image_size": 1.5,
+  "tags": []
+ },
+ "1400_37.05-16.32": {
+  "program": "1400",
+  "ra": 37.0503,
+  "dec": -16.3168,
+  "size": 6.0,
+  "image": "1400_37.05-16.32_6.0.jpg",
+  "target": null,
+  "target_deg": null,
+  "image_size": 6.0,
+  "tags": []
+ },
+ "1400_35.47-18.31": {
+  "program": "1400",
+  "ra": 35.4674,
+  "dec": -18.3091,
+  "size": 6.0,
+  "image": "1400_35.47-18.31_6.0.jpg",
+  "target": null,
+  "target_deg": null,
+  "image_size": 6.0,
+  "tags": []
+ },
+ "1400_36.68-21.94": {
+  "program": "1400",
+  "ra": 36.6805,
+  "dec": -21.9368,
+  "size": 4.5,
+  "image": "1400_36.68-21.94_4.5.jpg",
+  "target": null,
+  "target_deg": null,
+  "image_size": 4.5,
+  "tags": []
+ },
+ "1089_337.35-20.82": {
+  "program": "1089",
+  "ra": 337.353,
+  "dec": -20.8173,
+  "size": 1.5,
+  "image": "1089_337.35-20.82_1.5.jpg",
+  "target": "Helix_Nebula",
+  "target_deg": 0.06,
+  "image_size": 1.5,
+  "tags": []
+ },
+ "1089_314.63+44.32": {
+  "program": "1089",
+  "ra": 314.6262,
+  "dec": 44.3248,
+  "size": 5.0,
+  "image": "1089_314.63+44.32_5.0.jpg",
+  "target": "NGC_7000",
+  "target_deg": 0.05,
+  "image_size": 5.0,
+  "tags": [
+   "Galactic plane"
+  ]
+ },
+ "1098_136.24-70.16": {
+  "program": "1098",
+  "ra": 136.2372,
+  "dec": -70.1631,
+  "size": 1.5,
+  "image": "1098_136.24-70.16_1.5.jpg",
+  "target": null,
+  "target_deg": null,
+  "image_size": 1.5,
+  "tags": []
  }
 }

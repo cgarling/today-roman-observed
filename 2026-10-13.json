@@ -1,0 +1,5 @@
+{"date":"2026-10-13","columns":["id", "program", "start", "end", "filter", "type", "exptime", "ra_v1", "dec_v1", "pa_v3", "levels", "ma_table", "nresultants", "truncated", "dither", "subpixel_dither", "visit_type", "aperture", "parallel", "guide_mode", "quality", "filedate", "field", "target"],"rows":[
+["0102812013001001001_0001","1028","2026-10-13T02:22:49","2026-10-13T02:23:52","F146","WFI_IMAGE",60.08694,81.907872,-69.242547,118.735189,"1, 2, 4","IM_60_6_S_V2",6,true,"NONE","NONE","PRIME_TARGETED_FIXED","WFI_CEN","F","WIM","OK","2026-12-09T17:57:15","1028_80.28-69.59",null],
+["0102812013001002001_0001","1028","2026-10-13T02:24:05","2026-10-13T02:25:08","F146","WFI_IMAGE",60.08694,81.907875,-69.242544,118.735171,"1, 2, 4","IM_60_6_S_V2",6,true,"NONE","NONE","PRIME_TARGETED_FIXED","WFI_CEN","F","NONE","OK","2026-12-09T17:59:30","1028_80.28-69.59",null],
+["0102812013001002001_0002","1028","2026-10-13T02:25:20","2026-10-13T02:26:24","F146","WFI_IMAGE",60.08694,81.907887,-69.242546,118.735168,"1, 2, 4","IM_60_6_S_V2",6,true,"NONE","NONE","PRIME_TARGETED_FIXED","WFI_CEN","F","NONE","OK","2026-12-09T16:47:47","1028_80.28-69.59",null]
+]}
