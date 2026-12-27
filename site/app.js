@@ -1,4 +1,4 @@
-import { cornersOnSky, inside, tangentPlane, unit } from "./geometry.js";
+import { cornersOnSky, tangentPlane, touches, unit } from "./geometry.js";
 
 const FILTERS = ["F062", "F087", "F106", "F129", "F146", "F158", "F184", "F213", "GRISM", "PRISM"];
 const PRODUCT = "https://mast.stsci.edu/search/roman/api/v0.1/retrieve_product?product_name=";
@@ -69,17 +69,15 @@ function pointings(exposures, plane) {
     members, detectors: cornersOnSky(corners, members[0].ra_v1, members[0].dec_v1, members[0].pa_v3).map(d => d.map(plane)) }));
 }
 
-// Points around an extended object, so one that overlaps a detector counts even if its center is in a gap.
-const ring = ([x, y], radius) => radius ? Array.from({ length: 12 }, (_, i) => [x + radius * Math.cos(i * Math.PI / 6), y + radius * Math.sin(i * Math.PI / 6)]) : [];
-
 function objectsNear(field, plane, outlines, box) {
   const polygons = outlines.flatMap(outline => outline.detectors);
   const found = [];
   for (const [name, other, common, type, ra, dec, size] of catalog) {
-    if (Math.abs(dec - field.dec) > field.size) continue;
+    const radius = size / 120;
+    if (Math.abs(dec - field.dec) > field.size + radius) continue;
     const point = plane(unit(ra, dec));
-    if (!point || point[0] < box.x || point[0] > box.x + box.width || point[1] < box.y || point[1] > box.y + box.width) continue;
-    found.push({ name, other, common, type, size, point, observed: [point, ...ring(point, size / 120)].some(p => polygons.some(polygon => inside(p, polygon))) });
+    if (!point || point[0] < box.x - radius || point[0] > box.x + box.width + radius || point[1] < box.y - radius || point[1] > box.y + box.width + radius) continue;
+    found.push({ name, other, common, type, size, point, observed: polygons.some(polygon => touches(point, radius, polygon)) });
   }
   const rank = o => (o.name.startsWith("M ") ? 1e6 : 0) + (o.observed ? 1e4 : 0) + o.size;
   return found.sort((a, b) => rank(b) - rank(a));
@@ -233,23 +231,73 @@ async function showProgram(id) {
     ...fieldCards(exposures));
 }
 
-function showSearch(text) {
-  const words = text.toLowerCase().split(/\s+/);
-  const found = Object.keys(programs).filter(id => {
-    const targets = (programs[id].targets ?? []).map(t => t[0]);
-    const all = [id, programs[id].title, programs[id].pi, ...targets].join(" ").toLowerCase();
-    return words.every(word => all.includes(word));
+function footprintNote(match, program) {
+  const days = match.days(program).reverse();
+  return days.length ? element("div", { class: "soft" }, `${match.label} in the footprint: `, days.slice(0, 3).flatMap((d, i) => [i ? ", " : "", element("a", { href: `#date=${d}` }, d)]),
+    days.length > 3 ? `, and ${days.length - 3} earlier` : "") : null;
+}
+
+// Table of every observed program; clicking a header sorts it, the box and the menu narrow it.
+async function showPrograms(text) {
+  const objects = await getJSON("data/objects.json");
+  const all = Object.entries(programs).map(([id, p]) => {
+    const days = index.days.filter(d => d.programs[id]), sum = key => days.reduce((n, d) => n + d[key][id], 0);
+    return { id, title: p.title ?? "", pi: p.pi ?? "", category: CATEGORIES[p.category] ?? p.category ?? "", exposures: sum("programs"), seconds: sum("seconds"), days: days.length, last: days.at(-1)?.date ?? "",
+      words: [id, p.title, p.pi, ...(p.targets ?? []).map(t => t[0])].join(" ").toLowerCase() };
   });
-  main.replaceChildren(element("h1", {}, `Programs matching “${text}”`), found.length
-    ? table(["Program", "Title", "PI", "Days observed"], found.map(id => [element("a", { href: `#program=${id}` }, id), programs[id].title ?? "", programs[id].pi ?? "", String(index.days.filter(d => d.programs[id]).length)]), [3])
-    : element("p", {}, "Nothing recorded matches."));
+  // "NGC 895", "ngc895", "M31", or "Messier 31": programs with that object on the detectors, or named in the title or targets.
+  const matcher = query => {
+    const [, kind, number] = query.match(/^(m|messier|ngc|ic)\s*0*(\d+)$/) ?? [];
+    if (!kind) {
+      const words = query.split(/\s+/);
+      return { test: p => words.every(word => p.words.includes(word)), days: () => [] };
+    }
+    const label = `${kind === "messier" ? "M" : kind.toUpperCase()} ${number}`, name = catalog.find(o => o[0] === label || o[1] === label)?.[0];
+    const named = new RegExp(`(^|[^a-z0-9])${kind === "messier" ? "m" : kind}[\\s_-]*0*${number}(?!\\d)`);
+    const days = p => Object.keys(objects).filter(d => objects[d][p.id]?.includes(name));
+    return { test: p => days(p).length > 0 || named.test(p.words), days, label, known: Boolean(name) };
+  };
+  const columns = [["Program", "id"], ["Title", "title"], ["PI", "pi"], ["Category", "category"], ["Exposures", "exposures"], ["Time", "seconds"], ["Days", "days"], ["Last observed", "last"]];
+  const biggestFirst = ["exposures", "seconds", "days", "last"];
+  let key = "last", descending = true;
+  const box = element("input", { type: "search", "aria-label": "Filter by ID, title, PI, target, or NGC/Messier object", placeholder: "ID, title, PI, target, or NGC/Messier object", value: text });
+  const menu = element("select", { "aria-label": "Category" }, element("option", { value: "" }, "All categories"),
+    [...new Set(all.map(p => p.category))].filter(Boolean).sort().map(c => element("option", {}, c)));
+  const count = element("p", { class: "soft" }), results = element("div", { class: "programs", "aria-live": "off" });
+  const draw = () => {
+    const match = matcher(box.value.trim().toLowerCase());
+    const found = all.filter(p => (!menu.value || p.category === menu.value) && match.test(p));
+    const order = (p, q, k) => typeof p[k] === "number" ? p[k] - q[k] : p[k].localeCompare(q[k], "en", { numeric: true });
+    found.sort((p, q) => (descending ? -1 : 1) * order(p, q, key) || order(p, q, "id"));
+    count.textContent = found.length === all.length ? `${plural(all.length, "program")} observed on the sky so far` : `${found.length} of ${plural(all.length, "program")}`;
+    const heads = columns.map(([name, k]) => {
+      const button = element("button", {}, name);
+      button.addEventListener("click", () => {
+        descending = k === key ? !descending : biggestFirst.includes(k);
+        key = k;
+        draw();
+        results.querySelector("[aria-sort] button")?.focus();
+      });
+      return button;
+    });
+    if (!found.length) return results.replaceChildren(element("p", {}, match.known && !menu.value ? `${match.label} has not been on the detectors in any exposure recorded here.` : "No observed program matches."));
+    results.replaceChildren(table(heads, found.map(p => [element("a", { href: `#program=${p.id}` }, p.id), [p.title, footprintNote(match, p)], p.pi, p.category, p.exposures.toLocaleString("en-US"),
+      `${(p.seconds / 3600).toFixed(1)} h`, String(p.days), element("a", { href: `#date=${p.last}` }, p.last)]), [4, 5, 6]));
+    results.querySelectorAll("th")[columns.findIndex(c => c[1] === key)].setAttribute("aria-sort", descending ? "descending" : "ascending");
+  };
+  box.addEventListener("input", draw);
+  menu.addEventListener("change", draw);
+  main.replaceChildren(element("h1", {}, "Programs"), count, element("div", { class: "filters" }, box, menu), results);
+  draw();
 }
 
 async function route() {
   const hash = new URLSearchParams(location.hash.slice(1));
+  const page = ["program", "programs", "search"].some(key => hash.has(key)) ? "#programs" : "#";
+  for (const link of document.querySelectorAll(".pages a")) link.setAttribute("aria-current", link.getAttribute("href") === page);
   try {
     if (hash.has("program")) await showProgram(hash.get("program"));
-    else if (hash.has("search")) showSearch(hash.get("search"));
+    else if (hash.has("search") || hash.has("programs")) await showPrograms(hash.get("search") ?? "");
     else await showDay(hash.get("date") ?? observedDates().at(-1));
     scrollTo(0, 0);
   } catch (error) {
@@ -266,7 +314,7 @@ document.querySelector("#search").addEventListener("submit", event => {
 
 try {
   [index, programs, fields, corners, catalog] = await Promise.all(["data/index.json", "data/programs.json", "data/fields.json", "corners.json", "catalog.json"].map(getJSON));
-  document.querySelector("#programs").append(...Object.entries(programs).map(([id, p]) => element("option", { value: id }, p.title ?? "")));
+  document.querySelector("#program-ids").append(...Object.entries(programs).map(([id, p]) => element("option", { value: id }, p.title ?? "")));
   document.querySelector("#status").textContent = `Whole site: last updated ${minute(index.updated)}. Newest exposure found on MAST ended ${index.current_through.replace("T", " ")} UTC.`;
   addEventListener("hashchange", route);
   await route();

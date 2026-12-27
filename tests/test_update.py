@@ -13,7 +13,7 @@ import update
 
 
 def exposure(i, **values):
-    return {"id": f"{i:019d}_0001", "program": "1", "start": f"2026-12-26T00:00:{i:02d}", "levels": "1",
+    return {"id": f"{i:019d}_0001", "program": "1", "start": f"2026-12-26T00:00:{i:02d}", "levels": "1", "exptime": 60.5,
             "ra_v1": 10.0, "dec_v1": 0.0, "pa_v3": 30.0, **values}
 
 
@@ -30,15 +30,26 @@ class TestUpdate(unittest.TestCase):
         self.assertEqual([e["id"][18] for e in merged], ["0", "1", "2"])
         self.assertEqual((merged[2]["levels"], merged[2]["field"], merged[2]["target"], merged[0]["field"]), ("1, 2, 4", "a", "M 13", None))
 
+    def test_objects_on_detectors(self):
+        # V1 on M 31: its center is off the detectors, which lie well inside its outline.
+        self.assertIn("M 31", update.objects_on_detectors(10.6848, 41.2691, 0))
+        self.assertNotIn("M 31", update.objects_on_detectors(10.6848, 45.0, 0))
+        with tempfile.TemporaryDirectory() as folder, mock.patch.object(update, "DATA", Path(folder)):
+            on = exposure(0, ra_v1=10.6848, dec_v1=41.2691)
+            update.write_objects({"2026-12-25": [on, exposure(1, program="2", ra_v1=1, dec_v1=1)], "2026-12-26": [on]})
+            update.write_objects({"2026-12-26": []})
+            objects = update.load("objects.json", None)
+        self.assertEqual((list(objects), list(objects["2026-12-25"])), (["2026-12-25"], ["1"]))
+
     def test_index_keeps_empty_days_and_the_last_check_of_each_day(self):
         with tempfile.TemporaryDirectory() as folder, mock.patch.object(update, "DATA", Path(folder)):
-            update.save_day("2026-12-25", [exposure(0), exposure(1)])
+            update.save_day("2026-12-25", [exposure(0), exposure(1), exposure(2, exptime=None)])
             update.write_index("2026-12-25T10:00:00", {"2026-12-24": "first", "2026-12-25": "first"})
             update.write_index("", {"2026-12-25": "second"})
             index = update.load("index.json", None)
         self.assertEqual(index["current_through"], "2026-12-25T10:00:00")
-        self.assertEqual(index["days"], [{"date": "2026-12-24", "checked": "first", "programs": {}},
-                                         {"date": "2026-12-25", "checked": "second", "programs": {"1": 2}}])
+        self.assertEqual(index["days"], [{"date": "2026-12-24", "checked": "first", "programs": {}, "seconds": {}},
+                                         {"date": "2026-12-25", "checked": "second", "programs": {"1": 3}, "seconds": {"1": 121.0}}])
 
     def test_due_days_are_recent_unchecked_or_missing_l2(self):
         with tempfile.TemporaryDirectory() as folder, mock.patch.object(update, "DATA", Path(folder)):

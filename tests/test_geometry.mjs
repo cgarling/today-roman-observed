@@ -1,7 +1,7 @@
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import test from "node:test";
-import { cornersOnSky, inside, lonlat, tangentPlane, unit } from "../site/geometry.js";
+import { cornersOnSky, inside, touches, lonlat, tangentPlane, unit } from "../site/geometry.js";
 
 const read = path => JSON.parse(readFileSync(new URL(path, import.meta.url)));
 
@@ -30,4 +30,12 @@ test("a point is inside or outside a polygon", () => {
   const square = [[0, 0], [2, 0], [2, 2], [0, 2]];
   assert.ok(inside([1, 1], square));
   assert.ok(!inside([3, 1], square));
+});
+
+test("a circle touches a polygon it overlaps, contains, or lies in", () => {
+  const square = [[0, 0], [1, 0], [1, 1], [0, 1]];
+  assert.ok(touches([0.5, 0.5], 0, square));
+  assert.ok(touches([1.2, 0.5], 0.3, square));
+  assert.ok(touches([5, 5], 20, square));
+  assert.ok(!touches([1.2, 0.5], 0.1, square));
 });

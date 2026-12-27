@@ -11,9 +11,10 @@
 <body>
   <header>
     <a class="home" href="#">Today Roman Observed</a>
+    <nav class="pages" aria-label="Pages"><a href="#">Days</a><a href="#programs">Programs</a></nav>
     <form id="search" role="search">
-      <input id="query" type="search" list="programs" aria-label="Program ID, title, PI, or target" placeholder="Program ID, title, PI, or target">
-      <datalist id="programs"></datalist>
+      <input id="query" type="search" list="program-ids" aria-label="Program, PI, target, or NGC/Messier object" placeholder="Program, PI, target, or NGC/Messier">
+      <datalist id="program-ids"></datalist>
       <button>Search</button>
     </form>
   </header>

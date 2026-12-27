@@ -50,6 +50,7 @@ COLUMNS = {
 PROGRAM_COLUMNS = {"title": "program_title", "pi": "investigator_name",
                    "category": "program_category", "subcategory": "program_subcategory"}
 CORNERS = np.array(json.loads((SITE / "corners.json").read_text()))     # (18, 4, 2) deg around V1
+CATALOG = json.loads((SITE / "catalog.json").read_text())
 
 
 # --- geometry (same as site/geometry.js) ---
@@ -85,6 +86,31 @@ def middle(vectors):
 def separation(a, b):
     """Degrees between unit vectors."""
     return np.degrees(2 * np.arcsin(np.clip(np.linalg.norm(a - b, axis=-1) / 2, 0, 1)))
+
+
+def has_pointing(e):
+    """(1, 1) is MAST's placeholder for a missing pointing."""
+    return None not in (e["ra_v1"], e["dec_v1"], e["pa_v3"]) and (e["ra_v1"], e["dec_v1"]) != (1, 1)
+
+
+def objects_on_detectors(ra_v1, dec_v1, pa_v3):
+    """Names of the catalog objects with any part on a detector (the same rule as touches() in site/geometry.js)."""
+    corners = corners_on_sky(ra_v1, dec_v1, pa_v3)
+    center = middle(corners.reshape(-1, 3))
+    radius = np.array([o[6] for o in CATALOG]) / 120
+    places = unit(np.array([o[4] for o in CATALOG]), np.array([o[5] for o in CATALOG]))
+    near = np.flatnonzero(separation(places, center) <= separation(corners, center).max() + radius)
+    ra, dec = np.radians(lonlat(center))
+    east = np.array([-np.sin(ra), np.cos(ra), 0])
+    axes = np.stack([east, np.cross(center, east)], -1)
+    plane = lambda v: np.degrees(v @ axes / (v @ center)[..., None])
+    p, a = plane(places[near])[:, None, None], plane(corners)       # (objects, 1, 1, 2) and (18, 4, 2)
+    b = np.roll(a, -1, axis=1)
+    along = np.clip(((p - a) * (b - a)).sum(-1) / ((b - a) ** 2).sum(-1), 0, 1)
+    distance = np.linalg.norm(p - a - along[..., None] * (b - a), axis=-1).min((1, 2))
+    turn = (b[..., 0] - a[..., 0]) * (p[..., 1] - a[..., 1]) - (b[..., 1] - a[..., 1]) * (p[..., 0] - a[..., 0])
+    inside = ((turn > 0).all(-1) | (turn < 0).all(-1)).any(-1)      # detectors are convex
+    return [CATALOG[i][0] for i in near[inside | (distance <= radius[near])]]
 
 
 # --- MAST ---
@@ -186,8 +212,8 @@ def assign_fields(exposures, fields):
     """Give each new exposure a field of its program, adding or widening fields. Returns the field IDs used."""
     pointed = []
     for e in exposures:
-        if None in (e["ra_v1"], e["dec_v1"], e["pa_v3"]) or (e["ra_v1"], e["dec_v1"]) == (1, 1):
-            continue        # (1, 1) is MAST's placeholder for a missing pointing
+        if not has_pointing(e):
+            continue
         corners = corners_on_sky(e["ra_v1"], e["dec_v1"], e["pa_v3"]).reshape(-1, 3)
         pointed.append((e, corners, middle(corners)))
     used = set()
@@ -280,16 +306,28 @@ def now():
     return dt.datetime.now(dt.timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
 
 
+def write_objects(results):
+    """objects.json: {day: {program: catalog objects on the detectors}}, for the site's search."""
+    objects = load("objects.json", {})
+    for day, exposures in results.items():
+        found = {}
+        for program, *pointing in {(e["program"], e["ra_v1"], e["dec_v1"], e["pa_v3"]) for e in exposures if has_pointing(e)}:
+            found.setdefault(program, set()).update(objects_on_detectors(*pointing))
+        objects[day] = {program: sorted(names) for program, names in sorted(found.items()) if names}
+    save("objects.json", {day: programs for day, programs in sorted(objects.items()) if programs})
+
+
 def write_index(current_through, checked):
-    """List every day ever checked, with the time of its last check and its exposures per program (none: {})."""
+    """List every day ever checked, with the time of its last check and its exposures and exposure seconds per program (none: {})."""
     previous = load("index.json", {"current_through": "", "days": []})
     checked = {**{d["date"]: d.get("checked") for d in previous["days"]}, **checked}
     days = []
     for day in sorted(checked):
-        counts = {}
+        counts, seconds = {}, {}
         for e in load_day(day):
             counts[e["program"]] = counts.get(e["program"], 0) + 1
-        days.append({"date": day, "checked": checked[day], "programs": counts})
+            seconds[e["program"]] = round(seconds.get(e["program"], 0) + (e["exptime"] or 0), 1)
+        days.append({"date": day, "checked": checked[day], "programs": counts, "seconds": seconds})
     save("index.json", {"updated": now(), "current_through": max(previous["current_through"], current_through), "days": days})
 
 
@@ -331,6 +369,7 @@ def update(days):
             save_day(day, exposures)
     save("programs.json", programs)
     save("fields.json", fields)
+    write_objects(results)
     write_index(current_through, checked)
 
 

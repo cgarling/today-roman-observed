@@ -41,3 +41,12 @@ export function inside([x, y], polygon) {
   });
   return odd;
 }
+
+// Whether any part of a circle is on a polygon, also when either lies within the other.
+export function touches([x, y], radius, polygon) {
+  return inside([x, y], polygon) || polygon.some(([x1, y1], i) => {
+    const [x2, y2] = polygon[(i + 1) % polygon.length], dx = x2 - x1, dy = y2 - y1;
+    const t = Math.max(0, Math.min(1, ((x - x1) * dx + (y - y1) * dy) / (dx * dx + dy * dy)));
+    return Math.hypot(x - x1 - t * dx, y - y1 - t * dy) <= radius;
+  });
+}
