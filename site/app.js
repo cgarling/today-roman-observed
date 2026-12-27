@@ -201,17 +201,23 @@ const programLinks = id => element("p", { class: "links" },
   element("a", { href: `https://www.stsci.edu/roman/phase2-public/${id}.pdf` }, "Proposal (PDF)"),
   element("a", { href: `https://www.stsci.edu/roman-program-info/segments/?program=${id}` }, "Status and schedule"));
 
+const observedDates = () => index.days.filter(d => Object.keys(d.programs).length).map(d => d.date);
+const minute = time => `${time.slice(0, 16).replace("T", " ")} UTC`;
+
 async function showDay(date) {
-  const dates = index.days.map(d => d.date), at = dates.indexOf(date);
-  if (at < 0) return main.replaceChildren(element("h1", {}, date), element("p", {}, "No on-sky observations are recorded for this day."), element("a", { href: "#" }, "Latest day"));
-  const exposures = await loadDay(date), byProgram = groupBy(exposures, e => e.program);
-  const picker = element("input", { type: "date", "aria-label": "Day", value: date, min: dates[0], max: dates.at(-1) });
+  const day = index.days.find(d => d.date === date), dates = observedDates();
+  const picker = element("input", { type: "date", "aria-label": "Day", value: date, min: index.days[0].date, max: index.days.at(-1).date });
   picker.addEventListener("change", () => { if (picker.value) location.hash = `date=${picker.value}`; });
-  const step = (n, text) => dates[at + n] ? element("a", { href: `#date=${dates[at + n]}` }, text) : null;
-  return main.replaceChildren(
-    element("nav", { class: "days", "aria-label": "Days" }, step(-1, "← Previous"), picker, step(1, "Next →")),
-    element("h1", {}, new Date(`${date}T00:00Z`).toLocaleDateString("en-US", { timeZone: "UTC", weekday: "long", year: "numeric", month: "long", day: "numeric" })),
-    element("p", { class: "soft" }, `${plural(exposures.length, "exposure")}, ${duration(total(exposures))} of exposure time, ${plural(byProgram.size, "program")}`),
+  const link = (to, text) => to ? element("a", { href: `#date=${to}` }, text) : null;
+  const top = [
+    element("nav", { class: "days", "aria-label": "Days" }, link(dates.findLast(d => d < date), "← Previous"), picker, link(dates.find(d => d > date), "Next →")),
+    element("h1", {}, new Date(`${date}T00:00Z`).toLocaleDateString("en-US", { timeZone: "UTC", weekday: "long", year: "numeric", month: "long", day: "numeric" }))];
+  if (!day) return main.replaceChildren(...top, element("p", {}, "This day has not been loaded from MAST yet."));
+  const checked = element("p", { class: "soft" }, `Last checked on MAST: ${minute(day.checked)}`);
+  if (!dates.includes(date)) return main.replaceChildren(...top, element("p", {}, "MAST listed no on-sky exposures for this day at the last check."), checked);
+  const exposures = await loadDay(date), byProgram = groupBy(exposures, e => e.program);
+  return main.replaceChildren(...top,
+    element("p", { class: "soft" }, `${plural(exposures.length, "exposure")}, ${duration(total(exposures))} of exposure time, ${plural(byProgram.size, "program")}`), checked,
     ...[...byProgram].flatMap(([id, members]) => [
       element("h2", {}, element("a", { href: `#program=${id}` }, id), ` ${programs[id].title}`),
       element("p", { class: "soft" }, `${programLine(id)} · ${plural(members.length, "exposure")}, ${duration(total(members))}`), programLinks(id), ...fieldCards(members)]));
@@ -244,7 +250,7 @@ async function route() {
   try {
     if (hash.has("program")) await showProgram(hash.get("program"));
     else if (hash.has("search")) showSearch(hash.get("search"));
-    else await showDay(hash.get("date") ?? index.days.at(-1).date);
+    else await showDay(hash.get("date") ?? observedDates().at(-1));
     scrollTo(0, 0);
   } catch (error) {
     console.error(error);
@@ -261,7 +267,7 @@ document.querySelector("#search").addEventListener("submit", event => {
 try {
   [index, programs, fields, corners, catalog] = await Promise.all(["data/index.json", "data/programs.json", "data/fields.json", "corners.json", "catalog.json"].map(getJSON));
   document.querySelector("#programs").append(...Object.entries(programs).map(([id, p]) => element("option", { value: id }, p.title ?? "")));
-  document.querySelector("#status").textContent = `MAST current through ${index.current_through.replace("T", " ")} UTC (end of the newest exposure). Checked ${index.updated.slice(0, 16).replace("T", " ")} UTC.`;
+  document.querySelector("#status").textContent = `MAST current through ${index.current_through.replace("T", " ")} UTC (end of the newest exposure). Last update: ${minute(index.updated)}.`;
   addEventListener("hashchange", route);
   await route();
 } catch (error) {

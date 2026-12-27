@@ -1,7 +1,9 @@
 import json
 import sys
+import tempfile
 import unittest
 from pathlib import Path
+from unittest import mock
 
 import numpy as np
 
@@ -27,6 +29,16 @@ class TestUpdate(unittest.TestCase):
         merged = update.merge(old, [exposure(2, levels="1, 2, 4"), exposure(0)])
         self.assertEqual([e["id"][18] for e in merged], ["0", "1", "2"])
         self.assertEqual((merged[2]["levels"], merged[2]["field"], merged[2]["target"], merged[0]["field"]), ("1, 2, 4", "a", "M 13", None))
+
+    def test_index_keeps_empty_days_and_the_last_check_of_each_day(self):
+        with tempfile.TemporaryDirectory() as folder, mock.patch.object(update, "DATA", Path(folder)):
+            update.save_day("2026-12-25", [exposure(0), exposure(1)])
+            update.write_index("2026-12-25T10:00:00", {"2026-12-24": "first", "2026-12-25": "first"})
+            update.write_index("", {"2026-12-25": "second"})
+            index = update.load("index.json", None)
+        self.assertEqual(index["current_through"], "2026-12-25T10:00:00")
+        self.assertEqual(index["days"], [{"date": "2026-12-24", "checked": "first", "programs": {}},
+                                         {"date": "2026-12-25", "checked": "second", "programs": {"1": 2}}])
 
     def test_capped_result_fails(self):
         update.check_cap("2026-12-26", 4999)

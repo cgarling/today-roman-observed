@@ -275,24 +275,30 @@ def save_day(day, exposures):
     (DATA / f"{day}.json").write_text(f'{{"date":"{day}","columns":{json.dumps(columns)},"rows":[\n{rows}\n]}}\n')
 
 
-def write_index(current_through):
+def now():
+    return dt.datetime.now(dt.timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
+
+
+def write_index(current_through, checked):
+    """List every day ever checked, with the time of its last check and its exposures per program (none: {})."""
+    previous = load("index.json", {"current_through": "", "days": []})
+    checked = {**{d["date"]: d.get("checked") for d in previous["days"]}, **checked}
     days = []
-    for path in sorted(DATA.glob("????-??-??.json")):
+    for day in sorted(checked):
         counts = {}
-        for e in load_day(path.stem):
+        for e in load_day(day):
             counts[e["program"]] = counts.get(e["program"], 0) + 1
-        days.append({"date": path.stem, "programs": counts})
-    previous = load("index.json", {}).get("current_through") or ""
-    save("index.json", {"updated": dt.datetime.now(dt.timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"),
-                        "current_through": max(previous, current_through), "days": days})
+        days.append({"date": day, "checked": checked[day], "programs": counts})
+    save("index.json", {"updated": now(), "current_through": max(previous["current_through"], current_through), "days": days})
 
 
 def update(days):
     (DATA / "sky").mkdir(parents=True, exist_ok=True)
     programs, fields = load("programs.json", {}), load("fields.json", {})
-    current_through, seen, used, results = "", set(), set(), {}
+    current_through, seen, used, results, checked = "", set(), set(), {}, {}
     for day in days:
         table = query_day(day)
+        checked[day] = now()
         new = []
         for row in table:
             e = {name: plain(row[column]) for name, column in COLUMNS.items()}
@@ -324,7 +330,7 @@ def update(days):
             save_day(day, exposures)
     save("programs.json", programs)
     save("fields.json", fields)
-    write_index(current_through)
+    write_index(current_through, checked)
 
 
 def main():
