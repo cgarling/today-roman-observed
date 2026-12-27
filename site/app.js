@@ -267,7 +267,7 @@ document.querySelector("#search").addEventListener("submit", event => {
 try {
   [index, programs, fields, corners, catalog] = await Promise.all(["data/index.json", "data/programs.json", "data/fields.json", "corners.json", "catalog.json"].map(getJSON));
   document.querySelector("#programs").append(...Object.entries(programs).map(([id, p]) => element("option", { value: id }, p.title ?? "")));
-  document.querySelector("#status").textContent = `MAST current through ${index.current_through.replace("T", " ")} UTC (end of the newest exposure). Last update: ${minute(index.updated)}.`;
+  document.querySelector("#status").textContent = `Whole site: last updated ${minute(index.updated)}. Newest exposure found on MAST ended ${index.current_through.replace("T", " ")} UTC.`;
   addEventListener("hashchange", route);
   await route();
 } catch (error) {
