@@ -358,12 +358,17 @@ async function showObjects() {
 
 async function route() {
   const hash = new URLSearchParams(location.hash.slice(1));
-  const page = ["program", "programs", "search"].some(key => hash.has(key)) ? "#programs" : hash.has("objects") ? "#objects" : "#";
+  const page = ["program", "programs", "search"].some(key => hash.has(key)) ? "#programs" : hash.has("objects") ? "#objects" : hash.has("sky") ? "#sky" : "#";
   for (const link of document.querySelectorAll(".pages a")) link.setAttribute("aria-current", link.getAttribute("href") === page);
   try {
     if (hash.has("program")) await showProgram(hash.get("program"));
     else if (hash.has("search") || hash.has("programs")) await showPrograms(hash.get("search") ?? "");
     else if (hash.has("objects")) await showObjects();
+    else if (hash.has("sky")) {
+      main.replaceChildren(element("p", {}, "Loading the map..."));
+      const [{ showSky }, pointings] = await Promise.all([import("./sky.js"), getJSON("data/pointings.json")]);
+      await showSky({ element, plural, programs, fields, corners, catalog, hms, dms }, pointings, hash);
+    }
     else await showDay(hash.get("date") ?? observedDates().at(-1));
     scrollTo(0, 0);
   } catch (error) {

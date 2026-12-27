@@ -135,6 +135,14 @@ class TestUpdate(unittest.TestCase):
                 "                        Dec: +44 23 3.4 (44.38429d)\n")
         self.assertEqual(update.parse_targets(text), [["beta Car", 138.2999062, -69.71721], ["Field_2", 290.6678558, 44.38429]])
 
+    def test_pointings_count_repeats_once(self):
+        with tempfile.TemporaryDirectory() as folder, mock.patch.object(update, "DATA", Path(folder)):
+            update.save_day("2026-12-25", [exposure(1, field="a"), exposure(2, field="a", ra_v1=10.0002)])
+            update.save_day("2026-12-26", [exposure(3, field="a"), exposure(4, field="a", pa_v3=40.0), exposure(5, field="b", program="2"), exposure(6, field=None, ra_v1=None)])
+            update.write_pointings()
+            rows = update.load("pointings.json", None)
+        self.assertEqual([[row[0], *row[5:]] for row in rows], [["1", 3, "2026-12-25", "2026-12-26"], ["1", 1, "2026-12-26", "2026-12-26"], ["2", 1, "2026-12-26", "2026-12-26"]])
+
 
 if __name__ == "__main__":
     unittest.main()

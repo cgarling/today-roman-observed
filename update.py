@@ -365,6 +365,19 @@ def retag():
     save("fields.json", fields)
 
 
+def write_pointings():
+    """pointings.json, for the all-sky map: [program, field, ra_v1, dec_v1, pa_v3, exposures, first day, last day], with a
+    program's pointings within about 4 arcsec and 0.1 deg of roll counted as one."""
+    found = {}
+    for path in sorted(DATA.glob("????-??-??.json")):
+        for e in filter(has_pointing, load_day(path.stem)):
+            key = e["program"], round(e["ra_v1"] * np.cos(np.radians(e["dec_v1"])), 3), round(e["dec_v1"], 3), round(e["pa_v3"], 1)
+            row = found.setdefault(key, [e["program"], e["field"], round(e["ra_v1"], 4), round(e["dec_v1"], 4), round(e["pa_v3"], 2), 0, path.stem, path.stem])
+            row[5] += 1
+            row[7] = path.stem
+    (DATA / "pointings.json").write_text("[\n" + ",\n".join(json.dumps(row, separators=(",", ":")) for row in found.values()) + "\n]\n")
+
+
 def write_index(current_through, checked):
     """List every day ever checked, with the time of its last check and its exposures and exposure seconds per program (none: {})."""
     previous = load("index.json", {"current_through": "", "days": []})
@@ -418,6 +431,7 @@ def update(days):
     save("programs.json", programs)
     write_objects(results, fields)
     save("fields.json", fields)
+    write_pointings()
     write_index(current_through, checked)
 
 

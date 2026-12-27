@@ -43,5 +43,12 @@ th { font-weight: 600; color: var(--soft); }
 .sorted th[aria-sort="descending"] button::after { content: " \25BC"; }
 .exposures table { font-size: 13px; }
 summary { cursor: pointer; color: var(--link); }
+.sky { height: min(70vh, 44rem); margin: .75rem 0; border-radius: 6px; overflow: hidden; }
+.sky-views { margin: .75rem 0 0; }
+.sky-place { position: absolute; top: .4rem; left: .4rem; z-index: 20; padding: .2rem .5rem; border-radius: 4px; background: #000a; color: #eee; font-size: 13px; line-height: 1.4; font-variant-numeric: tabular-nums; pointer-events: none; }
+.sky-info { min-height: 3rem; }
+.sky-clicked { margin: 0 0 .5rem; font-variant-numeric: tabular-nums; }
+.sky-info h2 { margin: 0; }
+.sky-info ul { margin: .25rem 0 .75rem; padding-left: 1.25rem; }
 footer { margin-top: 2.5rem; padding: 1rem 0 2rem; border-top: 1px solid var(--line); color: var(--soft); font-size: 13px; }
 @media (max-width: 760px) { .field { grid-template-columns: minmax(0, 1fr); } }
