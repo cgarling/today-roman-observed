@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Save what Roman's WFI observed, one JSON file per UTC day, for the static site in site/.
 
-    python update.py                                       # the last 30 UTC days
+    python update.py                                       # the last 7 UTC days, and days up to 30 back that lack L2 files
     python update.py --start 2026-12-26 --end 2026-12-26   # chosen days
 
 The list comes from MAST's L1 rows (product_type UNCAL): some on-sky exposures never get an L2,
@@ -28,7 +28,8 @@ from PIL import Image
 SITE = Path(__file__).resolve().parent / "site"
 DATA = SITE / "data"
 ROW_CAP = 5000
-LOOKBACK_DAYS = 30      # some programs had no L2 files two weeks after the exposure
+RECENT_DAYS = 7         # always rechecked: the slowest files seen reached MAST 44 h after the exposure
+LOOKBACK_DAYS = 30      # rechecked while L2 files are missing: some programs had none after two weeks
 FIELD_DEG = 2.5         # largest distance of an exposure from its field's center
 LINK_DEG = 1.0          # exposures of a program this close together share a field, so a mosaic stays whole
 TARGET_DEG = 2.0        # farthest a listed target may be from a field that takes its name
@@ -333,12 +334,25 @@ def update(days):
     write_index(current_through, checked)
 
 
+def due_days(today):
+    """The last RECENT_DAYS days, and those of the last LOOKBACK_DAYS never checked or with exposures that lack L2 files."""
+    checked = {d["date"] for d in load("index.json", {"days": []})["days"]}
+    days = [str(today - dt.timedelta(i)) for i in reversed(range(LOOKBACK_DAYS))]
+    return [day for day in days if day in days[-RECENT_DAYS:] or day not in checked
+            or any("2" not in (e["levels"] or "") for e in load_day(day))]
+
+
 def main():
     today = dt.datetime.now(dt.timezone.utc).date()
     parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-    parser.add_argument("--start", type=dt.date.fromisoformat, default=today - dt.timedelta(LOOKBACK_DAYS - 1))
-    parser.add_argument("--end", type=dt.date.fromisoformat, default=today)
+    parser.add_argument("--start", type=dt.date.fromisoformat)
+    parser.add_argument("--end", type=dt.date.fromisoformat)
     args = parser.parse_args()
+    if not args.start:
+        if args.end:
+            parser.error("--end needs --start")
+        return update(due_days(today))
+    args.end = args.end or today
     if args.start > args.end:
         parser.error("--start is after --end")
     update([str(args.start + dt.timedelta(i)) for i in range((args.end - args.start).days + 1)])

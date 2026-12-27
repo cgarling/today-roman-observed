@@ -40,6 +40,15 @@ class TestUpdate(unittest.TestCase):
         self.assertEqual(index["days"], [{"date": "2026-12-24", "checked": "first", "programs": {}},
                                          {"date": "2026-12-25", "checked": "second", "programs": {"1": 2}}])
 
+    def test_due_days_are_recent_unchecked_or_missing_l2(self):
+        with tempfile.TemporaryDirectory() as folder, mock.patch.object(update, "DATA", Path(folder)):
+            today = update.dt.date(2026, 12, 30)
+            old = [str(today - update.dt.timedelta(i)) for i in range(40)]
+            for i, levels in ((10, "1, 2, 4"), (12, "1"), (35, "1")):
+                update.save_day(old[i], [exposure(0, levels="1, 2"), exposure(1, levels=levels)])
+            update.write_index("", {day: "now" for day in old if day != old[20]})
+            self.assertEqual(update.due_days(today), [old[20], old[12], *reversed(old[:7])])
+
     def test_capped_result_fails(self):
         update.check_cap("2026-12-26", 4999)
         with self.assertRaisesRegex(RuntimeError, "incomplete"):

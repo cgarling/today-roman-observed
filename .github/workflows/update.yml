@@ -5,10 +5,10 @@ on:
   workflow_dispatch:
     inputs:
       start:
-        description: First UTC day (YYYY-MM-DD); empty for the last 30 days
+        description: First UTC day (YYYY-MM-DD); empty for the last 7 days and older days that lack L2 files
         type: string
       end:
-        description: Last UTC day (YYYY-MM-DD); empty for today
+        description: Last UTC day (YYYY-MM-DD), used with a first day; empty for today
         type: string
 
 concurrency: update
