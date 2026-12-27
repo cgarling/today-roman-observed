@@ -1,0 +1,5 @@
+astropy
+astroquery>=0.4.12
+numpy
+pillow
+requests

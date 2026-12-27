@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="What the Roman Space Telescope's Wide Field Instrument observed, day by day.">
+  <title>Today Roman Observed</title>
+  <link rel="stylesheet" href="styles.css">
+  <script type="module" src="app.js"></script>
+</head>
+<body>
+  <header>
+    <a class="home" href="#">Today Roman Observed</a>
+    <form id="search" role="search">
+      <input id="query" type="search" list="programs" aria-label="Program ID, title, PI, or target" placeholder="Program ID, title, PI, or target">
+      <datalist id="programs"></datalist>
+      <button>Search</button>
+    </form>
+  </header>
+  <main id="main" aria-live="polite">Loading...</main>
+  <footer>
+    <p id="status"></p>
+    <p>Observations: <a href="https://mast.stsci.edu/search/ui/#/roman_wfi">MAST</a>, on-sky exposures only (no darks or lamp flats). Days are UTC, by exposure start.
+      Target names: nearest target in the program's public proposal. Sky images: DSS2 Red (STScI Digitized Sky Survey) from NASA's
+      <a href="https://skyview.gsfc.nasa.gov/">SkyView</a>. Catalog: <a href="https://github.com/mattiaverga/OpenNGC">OpenNGC</a>, CC-BY-SA-4.0.
+      This is not an official NASA or STScI site.</p>
+  </footer>
+</body>
+</html>

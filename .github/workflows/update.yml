@@ -1,0 +1,53 @@
+name: Update and publish
+
+on:
+  # The nightly schedule goes here after the backfill: 10:17 UTC, "17 10 * * *".
+  workflow_dispatch:
+    inputs:
+      start:
+        description: First UTC day (YYYY-MM-DD); empty for the last 7 days
+        type: string
+      end:
+        description: Last UTC day (YYYY-MM-DD); empty for today
+        type: string
+
+concurrency: update
+
+permissions: {}
+
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    permissions:
+      contents: write
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.12"
+      - run: sudo apt-get update && sudo apt-get install -y poppler-utils
+      - run: pip install -r requirements.txt
+      - run: python tests/test_update.py && node --test tests/test_geometry.mjs
+      - name: Update
+        env:
+          START: ${{ inputs.start }}
+          END: ${{ inputs.end }}
+        run: python update.py ${START:+--start "$START"} ${END:+--end "$END"}
+      - name: Commit
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          git add site/data
+          git commit -m "Update observations"
+          git push
+      - uses: actions/upload-pages-artifact@v5
+        with:
+          path: site
+      - id: deployment
+        uses: actions/deploy-pages@v5

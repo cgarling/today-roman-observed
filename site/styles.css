@@ -1,0 +1,30 @@
+:root { color-scheme: light dark; --bg: light-dark(#f7f7f5, #111); --card: light-dark(#fff, #191919); --ink: light-dark(#191919, #efefef);
+  --soft: light-dark(#5f5f5f, #a3a3a3); --line: light-dark(#ddd, #333); --link: light-dark(#1c5cab, #86b6ef); }
+* { box-sizing: border-box; }
+body { margin: 0 auto; max-width: 1200px; padding: 0 1rem; background: var(--bg); color: var(--ink); font: 15px/1.5 system-ui, sans-serif; }
+a { color: var(--link); }
+header { display: flex; flex-wrap: wrap; gap: .75rem 1.5rem; align-items: center; justify-content: space-between; padding: 1rem 0; border-bottom: 1px solid var(--line); }
+.home { font-size: 1.2rem; font-weight: 650; color: var(--ink); text-decoration: none; }
+#search { display: flex; gap: .5rem; flex: 0 1 26rem; }
+input, button { font: inherit; color: inherit; background: var(--card); border: 1px solid var(--line); border-radius: 6px; padding: .35rem .6rem; }
+#query { flex: 1; min-width: 0; }
+button { cursor: pointer; }
+h1 { font-size: 1.6rem; margin: 1.25rem 0 .25rem; }
+h2 { font-size: 1.2rem; margin: 2rem 0 0; }
+h3 { font-size: 1.05rem; margin: 0; }
+.days { display: flex; gap: .5rem; align-items: center; margin-top: 1rem; }
+.soft { color: var(--soft); margin: .15rem 0; }
+.field { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 1.25rem; background: var(--card); border: 1px solid var(--line); border-radius: 10px; padding: 1rem; margin-top: .75rem; }
+.field > * { min-width: 0; }
+.exposures { grid-column: 1 / -1; }
+.plot { aspect-ratio: 1; }
+svg { display: block; width: 100%; background: #0d0d0d; border-radius: 6px; }
+.table { overflow-x: auto; }
+table { border-collapse: collapse; width: 100%; font-variant-numeric: tabular-nums; margin: .5rem 0; }
+th, td { text-align: left; padding: .25rem .75rem .25rem 0; border-bottom: 1px solid var(--line); white-space: nowrap; }
+th { font-weight: 600; color: var(--soft); }
+.number { text-align: right; }
+.exposures table { font-size: 13px; }
+summary { cursor: pointer; color: var(--link); }
+footer { margin-top: 2.5rem; padding: 1rem 0 2rem; border-top: 1px solid var(--line); color: var(--soft); font-size: 13px; }
+@media (max-width: 760px) { .field { grid-template-columns: minmax(0, 1fr); } }
