@@ -5,7 +5,7 @@ on:
   workflow_dispatch:
     inputs:
       start:
-        description: First UTC day (YYYY-MM-DD); empty for the last 7 days
+        description: First UTC day (YYYY-MM-DD); empty for the last 30 days
         type: string
       end:
         description: Last UTC day (YYYY-MM-DD); empty for today

@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Save what Roman's WFI observed, one JSON file per UTC day, for the static site in site/.
 
-    python update.py                                       # the last 7 UTC days
+    python update.py                                       # the last 30 UTC days
     python update.py --start 2026-12-26 --end 2026-12-26   # chosen days
 
 The list comes from MAST's L1 rows (product_type UNCAL): some on-sky exposures never get an L2,
@@ -28,7 +28,7 @@ from PIL import Image
 SITE = Path(__file__).resolve().parent / "site"
 DATA = SITE / "data"
 ROW_CAP = 5000
-LOOKBACK_DAYS = 7       # the slowest files seen reached MAST 44 h after the exposure
+LOOKBACK_DAYS = 30      # some programs had no L2 files two weeks after the exposure
 FIELD_DEG = 2.5         # largest distance of an exposure from its field's center
 LINK_DEG = 1.0          # exposures of a program this close together share a field, so a mosaic stays whole
 TARGET_DEG = 2.0        # farthest a listed target may be from a field that takes its name
