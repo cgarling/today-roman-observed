@@ -28,6 +28,10 @@ jobs:
       url: ${{ steps.deployment.outputs.page_url }}
     steps:
       - uses: actions/checkout@v7
+      - uses: actions/checkout@v7
+        with:
+          ref: data
+          path: site/data
       - uses: actions/setup-python@v7
         with:
           python-version: "3.12"
@@ -39,11 +43,12 @@ jobs:
           START: ${{ inputs.start }}
           END: ${{ inputs.end }}
         run: python update.py ${START:+--start "$START"} ${END:+--end "$END"}
-      - name: Commit
+      - name: Commit to the data branch
+        working-directory: site/data
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "github-actions[bot]@users.noreply.github.com"
-          git add site/data
+          git add .
           git commit -m "Update observations"
           git push
       - uses: actions/upload-pages-artifact@v5

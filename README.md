@@ -4,9 +4,15 @@
 
 A daily summary of the Nancy Grace Roman Space Telescope's Wide Field Instrument observations, from public MAST metadata: programs, targets, filters, footprints on the sky, and links to the L2 images.
 
-- `update.py` saves each UTC day to `site/data/`. By default it rechecks the last 7 days, because some data arrive late.
+- `update.py` saves each UTC day to `site/data/`, which is kept on the separate `data` branch. By default it rechecks the last 7 days, because some data arrive late.
 - `site/` is the whole website: plain HTML and JavaScript, with no build step.
 - `.github/workflows/update.yml` runs the update and publishes the site.
+
+Get the code without the data:
+
+```bash
+git clone --single-branch https://github.com/cgarling/today-roman-observed.git
+```
 
 Run it locally (needs `pdftotext` from Poppler):
 

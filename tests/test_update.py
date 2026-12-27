@@ -23,10 +23,10 @@ class TestUpdate(unittest.TestCase):
             self.assertLess(error.max() * 3600, 1, saved["id"])
 
     def test_merge_adds_late_rows_refreshes_l2_and_drops_nothing(self):
-        old = [exposure(1, field="a"), exposure(2, field="a")]
+        old = [exposure(1, field="a"), exposure(2, field="a", target="M 13")]
         merged = update.merge(old, [exposure(2, levels="1, 2, 4"), exposure(0)])
         self.assertEqual([e["id"][18] for e in merged], ["0", "1", "2"])
-        self.assertEqual((merged[2]["levels"], merged[2]["field"], merged[0]["field"]), ("1, 2, 4", "a", None))
+        self.assertEqual((merged[2]["levels"], merged[2]["field"], merged[2]["target"], merged[0]["field"]), ("1, 2, 4", "a", "M 13", None))
 
     def test_capped_result_fails(self):
         update.check_cap("2026-12-26", 4999)
@@ -66,6 +66,11 @@ class TestUpdate(unittest.TestCase):
         self.assertFalse(update.on_sky({"type": "WFI_IM_DARK", "filter": "DARK"}))
         self.assertFalse(update.on_sky({"type": "WFI_FLAT", "filter": "F106"}))
         self.assertTrue(update.on_sky({"type": "WFI_WFSC", "filter": "F158"}))
+
+    def test_targets_from_segment_status(self):
+        xml = ('<segmentStatusReport><segment execution_plan="1" pass="75" segment="1"><target>XMM-LSS</target></segment>'
+               '<segment execution_plan="4" pass="8" segment="12"><target>A</target><target>B</target></segment></segmentStatusReport>')
+        self.assertEqual(update.parse_segments(xml), {"01075001": "XMM-LSS", "04008012": "A, B"})
 
     def test_targets_from_program_text(self):
         text = ("   (3)     beta Car     RA: 09 13 11.9 (138.2999062d)     Proper Motion RA: -156.47 mas/yr\n"

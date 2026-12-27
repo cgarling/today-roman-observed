@@ -16,6 +16,7 @@ import re
 import subprocess
 import tempfile
 import time
+import xml.etree.ElementTree as ET
 from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 
@@ -32,6 +33,7 @@ FIELD_DEG = 2.5         # largest distance of an exposure from its field's cente
 LINK_DEG = 1.0          # exposures of a program this close together share a field, so a mosaic stays whole
 TARGET_DEG = 2.0        # farthest a listed target may be from a field that takes its name
 PROGRAM_PDF = "https://www.stsci.edu/roman/phase2-public/{}.pdf"
+SEGMENTS = "https://www.stsci.edu/roman-program-info/segments/?program={}&download="
 SKYVIEW = "https://skyview.gsfc.nasa.gov/current/cgi/runquery.pl"
 
 # Saved column -> MAST column. One row per exposure (detector WFI01 stands for all 18).
@@ -130,10 +132,11 @@ def on_sky(exposure):
 
 
 def merge(old, new):
-    """Exposures of a day by ID: MAST's latest values win, nothing recorded is dropped, fields stay."""
+    """Exposures of a day by ID: MAST's latest values win, nothing recorded is dropped, fields and targets stay."""
     merged = {e["id"]: e for e in old}
     for e in new:
-        merged[e["id"]] = {**e, "field": merged.get(e["id"], {}).get("field")}
+        known = merged.get(e["id"], {})
+        merged[e["id"]] = {**e, "field": known.get("field"), "target": known.get("target")}
     return sorted(merged.values(), key=lambda e: (e["start"], e["id"]))
 
 
@@ -159,6 +162,23 @@ def program_targets(program):
     except (requests.RequestException, subprocess.CalledProcessError) as error:
         print(f"program {program}: no target list ({error})")
         return None
+
+
+def parse_segments(xml):
+    """{plan, pass, and segment digits of the visit ID: target} from STScI's segment status report."""
+    return {f"{int(s.get('execution_plan')):02d}{int(s.get('pass')):03d}{int(s.get('segment')):03d}":
+            ", ".join(dict.fromkeys(t.text for t in s.findall("target") if t.text)) or None for s in ET.fromstring(xml).iter("segment")}
+
+
+def segment_targets(program):
+    """The target of each segment, or {} if STScI does not answer now (it is slow for some programs)."""
+    try:
+        reply = requests.get(SEGMENTS.format(program), timeout=90)
+        reply.raise_for_status()
+        return parse_segments(reply.content)
+    except (requests.RequestException, ET.ParseError) as error:
+        print(f"program {program}: no segment targets ({type(error).__name__})")
+        return {}
 
 
 def assign_fields(exposures, fields):
@@ -250,7 +270,7 @@ def load_day(day):
 
 def save_day(day, exposures):
     """Column names once, then one exposure per line: small files and readable diffs."""
-    columns = [*COLUMNS, "field"]
+    columns = [*COLUMNS, "field", "target"]
     rows = ",\n".join(json.dumps([e.get(c) for c in columns], separators=(",", ":")) for e in exposures)
     (DATA / f"{day}.json").write_text(f'{{"date":"{day}","columns":{json.dumps(columns)},"rows":[\n{rows}\n]}}\n')
 
@@ -292,6 +312,10 @@ def update(days):
         for program, targets in zip(sorted(seen), pool.map(program_targets, sorted(seen))):     # programs get revised
             if targets is not None:
                 programs[program]["targets"] = targets
+        # Exact targets; where STScI does not answer, the site shows the nearest listed target instead.
+        segments = dict(zip(sorted(seen), pool.map(segment_targets, sorted(seen))))
+        for e in (e for exposures in results.values() for e in exposures):
+            e["target"] = segments[e["program"]].get(e["id"][5:13]) or e.get("target")
         for key in used:
             name_field(fields[key], programs[fields[key]["program"]]["targets"])
         list(pool.map(lambda key: sky_image(key, fields[key]), sorted(used)))

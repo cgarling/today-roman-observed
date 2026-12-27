@@ -162,7 +162,10 @@ function exposureTable(exposures) {
 
 function fieldCard(key, exposures) {
   const field = fields[key], dates = [...new Set(exposures.map(e => e.date))];
-  const heading = !field ? "No pointing on MAST" : field.target ?? `${hms(field.ra)} ${dms(field.dec)}`;
+  const targets = [...new Set(exposures.map(e => e.target).filter(Boolean))];
+  const guess = !targets.length && field?.target;
+  const heading = targets.length ? targets.slice(0, 4).join(", ") + (targets.length > 4 ? `, and ${targets.length - 4} more` : "")
+    : guess || (field ? `${hms(field.ra)} ${dms(field.dec)}` : "No pointing on MAST");
   const byFilter = [...groupBy(exposures, e => `${e.filter} ${e.type}`).values()].sort((a, b) => filterRank(a[0].filter) - filterRank(b[0].filter));
   const ready = exposures.filter(hasL2).length, last = exposures.at(-1);
   const objects = element("p", { class: "soft" }), plot = element("div", { class: "plot" });
@@ -181,7 +184,7 @@ function fieldCard(key, exposures) {
   }
   return element("article", { class: "field" }, field ? plot : null, element("div", {},
     element("h3", {}, heading),
-    field?.target ? element("p", { class: "soft" }, `Nearest listed target, ${field.target_deg}° from the field center`) : null,
+    guess ? element("p", { class: "soft" }, `Best guess: the nearest target in the proposal, ${field.target_deg}° from the field center`) : null,
     field ? element("p", {}, `Field center: RA ${field.ra.toFixed(3)}, Dec ${field.dec.toFixed(3)} (${hms(field.ra)} ${dms(field.dec)}) `,
       element("a", { href: `https://sky.esa.int/esasky/?target=${field.ra}%20${field.dec}&hips=DSS2+color&fov=${field.size}&cooframe=J2000&sci=true&lang=en` }, "ESASky")) : null,
     element("p", {}, dates.length === 1 ? `${dates[0]}, ${clock(exposures[0].start)} to ${clock(last.end ?? last.start)} UTC` : ["Observed on ", dates.flatMap((d, i) => [i ? ", " : "", element("a", { href: `#date=${d}` }, d)])]),
@@ -193,7 +196,10 @@ function fieldCard(key, exposures) {
 const fieldCards = exposures => [...groupBy(exposures, e => e.field)].map(([key, members]) => fieldCard(key, members));
 const CATEGORIES = { COM: "commissioning", CCS: "core community survey" };
 const programLine = id => [programs[id].pi && `PI: ${programs[id].pi}`, CATEGORIES[programs[id].category] ?? programs[id].category].filter(Boolean).join(" · ");
-const proposal = id => element("a", { href: `https://www.stsci.edu/roman/phase2-public/${id}.pdf` }, "Proposal (PDF)");
+const programLinks = id => element("p", { class: "links" },
+  element("a", { href: `https://www.stsci.edu/roman-program-info/program/?program=${id}` }, "STScI program page"),
+  element("a", { href: `https://www.stsci.edu/roman/phase2-public/${id}.pdf` }, "Proposal (PDF)"),
+  element("a", { href: `https://www.stsci.edu/roman-program-info/segments/?program=${id}` }, "Status and schedule"));
 
 async function showDay(date) {
   const dates = index.days.map(d => d.date), at = dates.indexOf(date);
@@ -208,7 +214,7 @@ async function showDay(date) {
     element("p", { class: "soft" }, `${plural(exposures.length, "exposure")}, ${duration(total(exposures))} of exposure time, ${plural(byProgram.size, "program")}`),
     ...[...byProgram].flatMap(([id, members]) => [
       element("h2", {}, element("a", { href: `#program=${id}` }, id), ` ${programs[id].title}`),
-      element("p", { class: "soft" }, `${programLine(id)} · ${plural(members.length, "exposure")}, ${duration(total(members))}`), ...fieldCards(members)]));
+      element("p", { class: "soft" }, `${programLine(id)} · ${plural(members.length, "exposure")}, ${duration(total(members))}`), programLinks(id), ...fieldCards(members)]));
 }
 
 async function showProgram(id) {
@@ -216,7 +222,7 @@ async function showProgram(id) {
   if (!dates.length) return main.replaceChildren(element("h1", {}, `Program ${id}`), element("p", {}, "No on-sky observations of this program are recorded."));
   const exposures = (await Promise.all(dates.map(loadDay))).flat().filter(e => e.program === id);
   return main.replaceChildren(element("h1", {}, `${id} ${programs[id].title}`),
-    element("p", { class: "soft" }, `${programLine(id)} · `, proposal(id)),
+    element("p", { class: "soft" }, programLine(id)), programLinks(id),
     element("p", {}, `${plural(exposures.length, "exposure")}, ${duration(total(exposures))}, on ${plural(dates.length, "day")}: `, dates.flatMap((d, i) => [i ? ", " : "", element("a", { href: `#date=${d}` }, d)])),
     ...fieldCards(exposures));
 }
