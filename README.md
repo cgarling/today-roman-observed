@@ -23,4 +23,4 @@ python -m http.server --directory site
 python tests/test_update.py && node --test tests/test_geometry.mjs
 ```
 
-Credits: [MAST](https://mast.stsci.edu/), DSS2 images from NASA's [SkyView](https://skyview.gsfc.nasa.gov/), and [roman-wfi-tools](https://github.com/RomanSpaceTelescope/roman-wfi-tools), whose MAST and footprint work this follows. `site/catalog.json` is adapted from [OpenNGC](https://github.com/mattiaverga/OpenNGC) and is licensed CC-BY-SA-4.0. Not an official NASA or STScI project.
+Credits: [MAST](https://mast.stsci.edu/), DSS2 images from NASA's [SkyView](https://skyview.gsfc.nasa.gov/), and [roman-wfi-tools](https://github.com/RomanSpaceTelescope/roman-wfi-tools), whose MAST and footprint work this follows. `site/catalog.json` is adapted from [OpenNGC](https://github.com/mattiaverga/OpenNGC) and is licensed CC-BY-SA-4.0. Nearby galaxies in it are from the [Local Volume Database](https://github.com/apace7/local_volume_database) v1.1.3 ([Pace 2025, The Open Journal of Astrophysics, 8, 142](https://doi.org/10.33232/001c.144859)). Not an official NASA or STScI project.

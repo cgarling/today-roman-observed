@@ -3,10 +3,17 @@ import { cornersOnSky, tangentPlane, touches, unit } from "./geometry.js";
 const FILTERS = ["F062", "F087", "F106", "F129", "F146", "F158", "F184", "F213", "GRISM", "PRISM"];
 const PRODUCT = "https://mast.stsci.edu/search/roman/api/v0.1/retrieve_product?product_name=";
 const main = document.querySelector("#main");
-let index, programs, fields, corners, catalog;
+let index, programs, fields, corners, catalog, regions;
 
-async function getJSON(path) {
-  const reply = await fetch(path, { cache: "no-cache" });
+async function getJSON(path, tries = 3) {
+  let reply;
+  try {
+    reply = await fetch(path, { cache: "no-cache" });
+  } catch (error) {       // a dropped connection, such as when the network changes
+    if (tries === 1) throw error;
+    await new Promise(resolve => setTimeout(resolve, 1000));
+    return getJSON(path, tries - 1);
+  }
   if (!reply.ok) throw new Error(`${path}: ${reply.status}`);
   return reply.json();
 }
@@ -15,7 +22,7 @@ async function getJSON(path) {
 function element(tag, attributes = {}, ...children) {
   const node = document.createElement(tag);
   for (const [name, value] of Object.entries(attributes)) node.setAttribute(name, value);
-  node.append(...children.flat().filter(child => child !== null));
+  node.append(...children.flat(Infinity).filter(child => child !== null));
   return node;
 }
 
@@ -72,12 +79,12 @@ function pointings(exposures, plane) {
 function objectsNear(field, plane, outlines, box) {
   const polygons = outlines.flatMap(outline => outline.detectors);
   const found = [];
-  for (const [name, other, common, type, ra, dec, size] of catalog) {
+  for (const [name, other, common, type, ra, dec, size, minor, pa] of catalog) {
     const radius = size / 120;
     if (Math.abs(dec - field.dec) > field.size + radius) continue;
     const point = plane(unit(ra, dec));
     if (!point || point[0] < box.x - radius || point[0] > box.x + box.width + radius || point[1] < box.y - radius || point[1] > box.y + box.width + radius) continue;
-    found.push({ name, other, common, type, size, point, observed: polygons.some(polygon => touches(point, radius, polygon)) });
+    found.push({ name, other, common, type, size, minor, pa, point, observed: polygons.some(polygon => touches(point, [size, minor, pa], polygon)) });
   }
   const rank = o => (o.name.startsWith("M ") ? 1e6 : 0) + (o.observed ? 1e4 : 0) + o.size;
   return found.sort((a, b) => rank(b) - rank(a));
@@ -137,10 +144,12 @@ function plotField(field, exposures) {
   }
   if (outlines.length === 1) outlines[0].detectors.forEach((d, i) => svg.append(shape("text", { x: (d[0][0] + d[2][0]) / 2, y: (d[0][1] + d[2][1]) / 2,
     fill: "#fff", "fill-opacity": .7, "font-size": 11 * px, "text-anchor": "middle", "dominant-baseline": "middle" }, i + 1)));
-  for (const { name, common, size, point: [x, y], observed } of near.slice(0, 150)) {
-    const r = Math.max(size / 120, 4 * px), circle = shape("circle", { cx: x, cy: y, r, fill: "transparent", stroke: "#86b6ef", "stroke-width": 1.3 * px, "stroke-opacity": observed ? 1 : .55 });
-    circle.append(shape("title", {}, common ? `${name} (${common})` : name));
-    svg.append(circle);
+  for (const { name, common, type, size, minor, pa, point: [x, y], observed } of near.slice(0, 150)) {
+    const long = Math.max(size / 120, 4 * px), short = Math.max(minor / 120, 4 * px), turn = pa * Math.PI / 180;
+    const r = Math.hypot(long * Math.sin(turn), short * Math.cos(turn));     // half its width on the page
+    const outline = shape("ellipse", { cx: x, cy: y, rx: short, ry: long, transform: `rotate(${-pa} ${x} ${y})`, fill: "transparent", stroke: "#86b6ef", "stroke-width": 1.3 * px, "stroke-opacity": observed ? 1 : .55 });
+    outline.append(shape("title", {}, describe(name, null, common, type)));
+    svg.append(outline);
     const label = { x: x + r + 3 * px, y: y - 7 * px, w: name.length * 7 * px, h: 14 * px };
     if (label.x + label.w > box.x + width || labels.some(o => label.x < o.x + o.w && o.x < label.x + label.w && label.y < o.y + o.h && o.y < label.y + label.h)) continue;
     labels.push(label);
@@ -176,12 +185,13 @@ function fieldCard(key, exposures) {
       observer.disconnect();
       const { svg, observed, pointings } = plotField(field, exposures);
       plot.replaceChildren(svg);
-      const names = observed.slice(0, 15).map(o => o.common ? `${o.name} (${o.common.split(",")[0]})` : o.name);
-      objects.textContent = `${plural(pointings, "pointing")}. ` + (names.length ? `On the detectors: ${names.join(", ")}${observed.length > 15 ? `, and ${observed.length - 15} more` : ""}.` : "No Messier, NGC, or IC objects on the detectors.");
+      const names = observed.map(o => describe(o.name, o.other, o.common, o.type));
+      objects.textContent = `${plural(pointings, "pointing")}. ` + (names.length ? `On the detectors: ${names.join(", ")}.` : "No cataloged objects on the detectors.");
     }, { rootMargin: "600px" }).observe(plot);
   }
   return element("article", { class: "field" }, field ? plot : null, element("div", {},
     element("h3", {}, heading),
+    field?.tags?.length ? element("p", { class: "tags" }, field.tags.map(tag => element("a", { href: searchFor(tag), title: "Show every program that observed here" }, tag))) : null,
     guess ? element("p", { class: "soft" }, `Best guess: the nearest target in the proposal, ${field.target_deg}° from the field center`) : null,
     field ? element("p", {}, `Field center: RA ${field.ra.toFixed(3)}, Dec ${field.dec.toFixed(3)} (${hms(field.ra)} ${dms(field.dec)}) `,
       element("a", { href: `https://sky.esa.int/esasky/?target=${field.ra}%20${field.dec}&hips=DSS2+color&fov=${field.size}&cooframe=J2000&sci=true&lang=en` }, "ESASky")) : null,
@@ -192,7 +202,7 @@ function fieldCard(key, exposures) {
 }
 
 const fieldCards = exposures => [...groupBy(exposures, e => e.field)].map(([key, members]) => fieldCard(key, members));
-const CATEGORIES = { COM: "commissioning", CCS: "core community survey" };
+const CATEGORIES = { COM: "commissioning", CCS: "core community survey", ENG: "engineering" };
 const programLine = id => [programs[id].pi && `PI: ${programs[id].pi}`, CATEGORIES[programs[id].category] ?? programs[id].category].filter(Boolean).join(" · ");
 const programLinks = id => element("p", { class: "links" },
   element("a", { href: `https://www.stsci.edu/roman-program-info/program/?program=${id}` }, "STScI program page"),
@@ -231,10 +241,43 @@ async function showProgram(id) {
     ...fieldCards(exposures));
 }
 
+const describe = (name, other, common, type) => type === "LV" ? `${name} (dwarf galaxy)` : common ? `${name} (${common.split(",")[0]})` : name;
+
 function footprintNote(match, program) {
   const days = match.days(program).reverse();
-  return days.length ? element("div", { class: "soft" }, `${match.label} in the footprint: `, days.slice(0, 3).flatMap((d, i) => [i ? ", " : "", element("a", { href: `#date=${d}` }, d)]),
+  return days.length ? element("div", { class: "soft" }, `${match.names(program).join(", ")} in the footprint: `, days.slice(0, 3).flatMap((d, i) => [i ? ", " : "", element("a", { href: `#date=${d}` }, d)]),
     days.length > 3 ? `, and ${days.length - 3} earlier` : "") : null;
+}
+
+const OBJECT_TYPES = { "*": "star", "**": "double star", "*Ass": "star association", OCl: "open cluster", GCl: "globular cluster", "Cl+N": "cluster with nebula", G: "galaxy", LV: "dwarf galaxy",
+  GPair: "galaxy pair", GTrpl: "galaxy triplet", GGroup: "galaxy group", PN: "planetary nebula", HII: "H II region", DrkN: "dark nebula", EmN: "emission nebula", Neb: "nebula", RfN: "reflection nebula",
+  SNR: "supernova remnant", Nova: "nova" };
+// "Fornax" alone would also find Fornax A and the Euclid field.
+const searchFor = name => `#${new URLSearchParams({ search: catalog.some(o => o[0] === name && o[3] === "LV") ? `${name} dwarf` : name })}`;
+const LAST_OBSERVED = { name: "Last observed", key: "last", cell: row => row.last ? element("a", { href: `#date=${row.last}` }, row.last) : "not yet" };
+
+// A table that sorts when a header is clicked. sort ({ key, descending }) is updated, so that a redrawn table keeps its order.
+function sortedTable(columns, rows, sort) {
+  const holder = element("div", { class: "sorted", "aria-live": "off" });
+  const isNumber = key => typeof rows[0]?.[key] === "number";
+  const order = (a, b, key) => isNumber(key) ? a[key] - b[key] : a[key].localeCompare(b[key], "en", { numeric: true });
+  const draw = () => {
+    const sorted = [...rows].sort((a, b) => (sort.descending ? -1 : 1) * order(a, b, sort.key) || order(a, b, columns[0].key));
+    const heads = columns.map(({ name, key }) => {
+      const button = element("button", {}, name);
+      button.addEventListener("click", () => {
+        sort.descending = key === sort.key ? !sort.descending : isNumber(key) || key === "last";
+        sort.key = key;
+        draw();
+        holder.querySelector("[aria-sort] button").focus();
+      });
+      return button;
+    });
+    holder.replaceChildren(table(heads, sorted.map(row => columns.map(({ key, cell }) => cell ? cell(row) : String(row[key]))), columns.flatMap(({ key }, i) => isNumber(key) ? [i] : [])));
+    holder.querySelectorAll("th")[columns.findIndex(c => c.key === sort.key)].setAttribute("aria-sort", sort.descending ? "descending" : "ascending");
+  };
+  draw();
+  return holder;
 }
 
 // Table of every observed program; clicking a header sorts it, the box and the menu narrow it.
@@ -245,64 +288,87 @@ async function showPrograms(text) {
     return { id, title: p.title ?? "", pi: p.pi ?? "", category: CATEGORIES[p.category] ?? p.category ?? "", exposures: sum("programs"), seconds: sum("seconds"), days: days.length, last: days.at(-1)?.date ?? "",
       words: [id, p.title, p.pi, ...(p.targets ?? []).map(t => t[0])].join(" ").toLowerCase() };
   });
-  // "NGC 895", "ngc895", "M31", or "Messier 31": programs with that object on the detectors, or named in the title or targets.
+  // "NGC 895", "ngc895", "Messier 31", "Fornax", "SMC", "bulge", or "COSMOS": programs with that object or region on the
+  // detectors, or that name it. Names match by whole words, so "Leo I" is not Leo II.
   const matcher = query => {
-    const [, kind, number] = query.match(/^(m|messier|ngc|ic)\s*0*(\d+)$/) ?? [];
-    if (!kind) {
-      const words = query.split(/\s+/);
-      return { test: p => words.every(word => p.words.includes(word)), days: () => [] };
-    }
-    const label = `${kind === "messier" ? "M" : kind.toUpperCase()} ${number}`, name = catalog.find(o => o[0] === label || o[1] === label)?.[0];
-    const named = new RegExp(`(^|[^a-z0-9])${kind === "messier" ? "m" : kind}[\\s_-]*0*${number}(?!\\d)`);
-    const days = p => Object.keys(objects).filter(d => objects[d][p.id]?.includes(name));
-    return { test: p => days(p).length > 0 || named.test(p.words), days, label, known: Boolean(name) };
+    const compact = text => text.toLowerCase().replace(/\s+/g, ""), text = query.replace(/\s+/g, " ").replace(/ (dsph|dwarf)$/, " dwarf galaxy");
+    const wanted = compact(query).replace(/^messier(?=\d)/, "m").replace(/^(m|ngc|ic)0+/, "$1"), [, kind, number] = wanted.match(/^(m|ngc|ic)(\d+)$/) ?? [];
+    const starts = name => text.length > 2 && `${name} `.toLowerCase().startsWith(`${text} `);
+    const hits = !query ? [] : [
+      ...catalog.filter(([name, other, common, type]) => compact(name) === wanted || (other && compact(other) === wanted)
+        || (type === "LV" && starts(`${name} dwarf galaxy`)) || common?.split(",").some(starts)),
+      ...regions.filter(r => [r.name, ...r.aliases].some(name => compact(name) === wanted || (text.length > 2 && ` ${name} `.toLowerCase().includes(` ${text} `)))).map(r => [r.name])];
+    const designation = kind && new RegExp(`(^|[^a-z0-9])${kind}[\\s_-]*0*${number}(?!\\d)`), words = query.split(/\s+/);
+    const days = p => Object.keys(objects).filter(d => hits.some(([name]) => objects[d][p.id]?.includes(name)));
+    return { days, names: p => hits.filter(([name]) => Object.values(objects).some(day => day[p.id]?.includes(name))).map(o => describe(...o)), only: hits.length === 1 ? describe(...hits[0]) : null,
+      test: p => (kind ? designation.test(p.words) : words.every(word => p.words.includes(word))) || days(p).length > 0 };
   };
-  const columns = [["Program", "id"], ["Title", "title"], ["PI", "pi"], ["Category", "category"], ["Exposures", "exposures"], ["Time", "seconds"], ["Days", "days"], ["Last observed", "last"]];
-  const biggestFirst = ["exposures", "seconds", "days", "last"];
-  let key = "last", descending = true;
-  const box = element("input", { type: "search", "aria-label": "Filter by ID, title, PI, target, or NGC/Messier object", placeholder: "ID, title, PI, target, or NGC/Messier object", value: text });
+  const columns = [
+    { name: "Program", key: "id", cell: p => element("a", { href: `#program=${p.id}` }, p.id) },
+    { name: "Title", key: "title", cell: p => [p.title, footprintNote(match, p)] },
+    { name: "PI", key: "pi" }, { name: "Category", key: "category" },
+    { name: "Exposures", key: "exposures", cell: p => p.exposures.toLocaleString("en-US") },
+    { name: "Time", key: "seconds", cell: p => `${(p.seconds / 3600).toFixed(1)} h` },
+    { name: "Days", key: "days" }, LAST_OBSERVED];
+  const sort = { key: "last", descending: true };
+  let match;
+  const box = element("input", { type: "search", "aria-label": "Filter by ID, title, PI, target, object, or region", placeholder: "ID, title, PI, target, object, or region", value: text });
   const menu = element("select", { "aria-label": "Category" }, element("option", { value: "" }, "All categories"),
     [...new Set(all.map(p => p.category))].filter(Boolean).sort().map(c => element("option", {}, c)));
   const count = element("p", { class: "soft" }), results = element("div", { class: "programs", "aria-live": "off" });
   const draw = () => {
-    const match = matcher(box.value.trim().toLowerCase());
+    match = matcher(box.value.trim().toLowerCase());
     const found = all.filter(p => (!menu.value || p.category === menu.value) && match.test(p));
-    const order = (p, q, k) => typeof p[k] === "number" ? p[k] - q[k] : p[k].localeCompare(q[k], "en", { numeric: true });
-    found.sort((p, q) => (descending ? -1 : 1) * order(p, q, key) || order(p, q, "id"));
     count.textContent = found.length === all.length ? `${plural(all.length, "program")} observed on the sky so far` : `${found.length} of ${plural(all.length, "program")}`;
-    const heads = columns.map(([name, k]) => {
-      const button = element("button", {}, name);
-      button.addEventListener("click", () => {
-        descending = k === key ? !descending : biggestFirst.includes(k);
-        key = k;
-        draw();
-        results.querySelector("[aria-sort] button")?.focus();
-      });
-      return button;
-    });
-    if (!found.length) return results.replaceChildren(element("p", {}, match.known && !menu.value ? `${match.label} has not been on the detectors in any exposure recorded here.` : "No observed program matches."));
-    results.replaceChildren(table(heads, found.map(p => [element("a", { href: `#program=${p.id}` }, p.id), [p.title, footprintNote(match, p)], p.pi, p.category, p.exposures.toLocaleString("en-US"),
-      `${(p.seconds / 3600).toFixed(1)} h`, String(p.days), element("a", { href: `#date=${p.last}` }, p.last)]), [4, 5, 6]));
-    results.querySelectorAll("th")[columns.findIndex(c => c[1] === key)].setAttribute("aria-sort", descending ? "descending" : "ascending");
+    results.replaceChildren(found.length ? sortedTable(columns, found, sort)
+      : element("p", {}, match.only && !menu.value ? `${match.only} has not been on the detectors in any exposure recorded here.` : "No observed program matches."));
   };
   box.addEventListener("input", draw);
   menu.addEventListener("change", draw);
-  main.replaceChildren(element("h1", {}, "Programs"), count, element("div", { class: "filters" }, box, menu), results);
+  main.replaceChildren(element("h1", {}, "Programs"), count, element("div", { class: "filters" }, box, menu),
+    element("p", { class: "soft" }, "Search by program ID, title, PI, proposal target, any Messier, NGC, or IC object, a nearby galaxy, or a sky region. ", element("a", { href: "#objects" }, "See all regions and observed objects")), results);
   draw();
+}
+
+const isLarge = ([, , , type, , , size]) => (type === "G" || type === "LV") && size >= 60;     // tagged by update.py (TAG_ARCMIN)
+
+// Every tag, observed or not, and every other object that has been on the detectors.
+async function showObjects() {
+  const objects = await getJSON("data/objects.json"), seen = new Map();
+  for (const [day, byProgram] of Object.entries(objects)) for (const [program, names] of Object.entries(byProgram)) for (const name of names) {
+    if (!seen.has(name)) seen.set(name, { programs: new Set(), days: new Set() });
+    seen.get(name).programs.add(program);
+    seen.get(name).days.add(day);
+  }
+  const row = (id, more) => ({ id, programs: seen.get(id)?.programs.size ?? 0, days: seen.get(id)?.days.size ?? 0, last: [...seen.get(id)?.days ?? []].sort().at(-1) ?? "", ...more });
+  const link = (row, text) => element("a", { href: searchFor(row.id) }, text);
+  const counts = [{ name: "Programs", key: "programs" }, { name: "Days", key: "days" }, LAST_OBSERVED];
+  const show = (columns, rows) => sortedTable([...columns, ...counts], rows, { key: "last", descending: true });
+  const large = catalog.filter(isLarge), other = catalog.filter(o => !isLarge(o) && seen.has(o[0]));
+  const objectName = { name: "Object", key: "id", cell: o => link(o, o.label) };
+  main.replaceChildren(element("h1", {}, "Regions and objects"),
+    element("p", { class: "soft" }, "Everything here is defined based on coordinates, and it counts as observed if any part of it was on a detector. Click a name to see relevant programs."),
+    element("h2", {}, "Regions"), show([{ name: "Region", key: "id", cell: r => link(r, r.id) },
+      { name: "Definition", key: "note", cell: r => element("div", { class: "definition" }, `${r.note} (`, element("a", { href: r.source }, "source"), ")") }], regions.map(r => row(r.name, { note: r.note, source: r.source }))),
+    element("h2", {}, "Large galaxies"), element("p", { class: "soft" }, "Galaxies at least 1° long, observed or not."),
+    show([objectName, { name: "Length", key: "size", cell: o => `${(o.size / 60).toFixed(1)}°` }], large.map(o => row(o[0], { label: describe(...o), size: o[6] }))),
+    element("h2", {}, "Other objects observed"), element("p", { class: "soft" }, `${plural(other.length, "object")} from a catalog of ${catalog.length.toLocaleString("en-US")}. You can search for any of them, observed or not.`),
+    show([objectName, { name: "Type", key: "type" }], other.map(o => row(o[0], { label: describe(...o), type: OBJECT_TYPES[o[3]] ?? "other" }))));
 }
 
 async function route() {
   const hash = new URLSearchParams(location.hash.slice(1));
-  const page = ["program", "programs", "search"].some(key => hash.has(key)) ? "#programs" : "#";
+  const page = ["program", "programs", "search"].some(key => hash.has(key)) ? "#programs" : hash.has("objects") ? "#objects" : "#";
   for (const link of document.querySelectorAll(".pages a")) link.setAttribute("aria-current", link.getAttribute("href") === page);
   try {
     if (hash.has("program")) await showProgram(hash.get("program"));
     else if (hash.has("search") || hash.has("programs")) await showPrograms(hash.get("search") ?? "");
+    else if (hash.has("objects")) await showObjects();
     else await showDay(hash.get("date") ?? observedDates().at(-1));
     scrollTo(0, 0);
   } catch (error) {
     console.error(error);
-    main.replaceChildren(element("p", {}, `This page could not be loaded (${error.message}).`));
+    main.replaceChildren(element("p", {}, `This page could not be loaded (${error.message}). Reload to try again.`));
   }
 }
 
@@ -313,8 +379,9 @@ document.querySelector("#search").addEventListener("submit", event => {
 });
 
 try {
-  [index, programs, fields, corners, catalog] = await Promise.all(["data/index.json", "data/programs.json", "data/fields.json", "corners.json", "catalog.json"].map(getJSON));
-  document.querySelector("#program-ids").append(...Object.entries(programs).map(([id, p]) => element("option", { value: id }, p.title ?? "")));
+  [index, programs, fields, corners, catalog, regions] = await Promise.all(["data/index.json", "data/programs.json", "data/fields.json", "corners.json", "catalog.json", "regions.json"].map(getJSON));
+  document.querySelector("#suggestions").append(...Object.entries(programs).map(([id, p]) => element("option", { value: id }, p.title ?? "")),
+    ...[...regions.map(r => r.name), ...catalog.filter(isLarge).map(o => o[0])].map(name => element("option", { value: name })));
   document.querySelector("#status").textContent = `Whole site: last updated ${minute(index.updated)}. Newest exposure found on MAST ended ${index.current_through.replace("T", " ")} UTC.`;
   addEventListener("hashchange", route);
   await route();

@@ -1,7 +1,8 @@
 name: Update and publish
 
 on:
-  # The nightly schedule goes here after the backfill: 10:17 UTC, "17 10 * * *".
+  schedule:
+    - cron: "17 10 * * *"
   workflow_dispatch:
     inputs:
       start:

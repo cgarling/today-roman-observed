@@ -11,10 +11,10 @@
 <body>
   <header>
     <a class="home" href="#">Today Roman Observed</a>
-    <nav class="pages" aria-label="Pages"><a href="#">Days</a><a href="#programs">Programs</a></nav>
+    <nav class="pages" aria-label="Pages"><a href="#">Days</a><a href="#programs">Programs</a><a href="#objects">Objects</a></nav>
     <form id="search" role="search">
-      <input id="query" type="search" list="program-ids" aria-label="Program, PI, target, or NGC/Messier object" placeholder="Program, PI, target, or NGC/Messier">
-      <datalist id="program-ids"></datalist>
+      <input id="query" type="search" list="suggestions" aria-label="Program, PI, target, object, or sky region" placeholder="Program, PI, target, object, or region">
+      <datalist id="suggestions"></datalist>
       <button>Search</button>
     </form>
   </header>
@@ -24,6 +24,8 @@
     <p>Observations: <a href="https://mast.stsci.edu/search/ui/#/roman_wfi">MAST</a>, on-sky exposures only (no darks or lamp flats). Days are UTC, by exposure start.
       Target names: STScI's segment status, or, where marked, the nearest target in the proposal. Sky images: DSS2 Red (STScI Digitized Sky Survey) from NASA's
       <a href="https://skyview.gsfc.nasa.gov/">SkyView</a>, contrast adjusted, <a href="https://archive.stsci.edu/dss/copyright.html">copyright of the DSS rights holders</a>, CC BY-NC-SA 4.0. Catalog: <a href="https://github.com/mattiaverga/OpenNGC">OpenNGC</a>, CC BY-SA 4.0.
+      Nearby galaxies: <a href="https://github.com/apace7/local_volume_database">Local Volume Database</a> v1.1.3 (<a href="https://doi.org/10.33232/001c.144859">Pace 2025</a>).
+      Region tags go by coordinates; <a href="#objects">definitions and sources</a>.
       This is not an official NASA or STScI site.</p>
     <p>Site design and code © 2026 Chris Garling. <a href="https://github.com/cgarling/today-roman-observed">Source on GitHub</a>.</p>
   </footer>

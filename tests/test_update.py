@@ -34,12 +34,36 @@ class TestUpdate(unittest.TestCase):
         # V1 on M 31: its center is off the detectors, which lie well inside its outline.
         self.assertIn("M 31", update.objects_on_detectors(10.6848, 41.2691, 0))
         self.assertNotIn("M 31", update.objects_on_detectors(10.6848, 45.0, 0))
+        # The WFI, about 0.5 deg from V1, 1.2 deg from the center of M 31: along its major axis (PA 35), then across it.
+        for pa, expected in ((35, True), (125, False)):
+            wfi = update.lonlat(update.middle(update.corners_on_sky(10.6848, 41.2691, 0).reshape(-1, 3)))
+            ra = 10.6848 + 1.2 * np.sin(np.radians(pa)) / np.cos(np.radians(41.2691)) - (wfi[0] - 10.6848)
+            dec = 41.2691 + 1.2 * np.cos(np.radians(pa)) - (wfi[1] - 41.2691)
+            self.assertEqual("M 31" in update.objects_on_detectors(ra, dec, 0), expected)
         with tempfile.TemporaryDirectory() as folder, mock.patch.object(update, "DATA", Path(folder)):
-            on = exposure(0, ra_v1=10.6848, dec_v1=41.2691)
-            update.write_objects({"2026-12-25": [on, exposure(1, program="2", ra_v1=1, dec_v1=1)], "2026-12-26": [on]})
-            update.write_objects({"2026-12-26": []})
+            on = exposure(0, ra_v1=10.6848, dec_v1=41.2691, field="a")
+            fields = {"a": {}}
+            update.write_objects({"2026-12-25": [on, exposure(1, program="2", ra_v1=1, dec_v1=1)], "2026-12-26": [on]}, fields)
+            update.write_objects({"2026-12-26": []}, fields)
             objects = update.load("objects.json", None)
         self.assertEqual((list(objects), list(objects["2026-12-25"])), (["2026-12-25"], ["1"]))
+        self.assertEqual(fields["a"]["tags"], ["M 31"])
+
+    def test_regions_and_nearby_galaxies(self):
+        def seen(ra, dec):
+            """What the WFI sees when centered there."""
+            for v1 in [(ra, dec)] + [None] * 4:
+                v1 = v1 or (guess[0] + (ra - wfi[0] + 180) % 360 - 180, guess[1] + dec - wfi[1])
+                guess, wfi = v1, update.lonlat(update.middle(update.corners_on_sky(*v1, 0).reshape(-1, 3)))
+            return update.regions_on_detectors(*v1, 0) + update.objects_on_detectors(*v1, 0)
+        # The WFI reaches 0.45 deg from its center, so "outside" is at least 0.6 deg beyond the edge.
+        for name, inside, outside in [
+                ("Galactic bulge", (266.4, -29.0), (283.8, -2.0)), ("Galactic plane", (283.8, -2.0), (269.7, 66.0)), ("COSMOS", (150.1, 3.7), (150.1, 4.6)),
+                ("XMM-LSS", (34.2, -4.8), (33.3, -4.8)), ("ELAIS-N1", (242.5, 56.4), (242.5, 57.4)), ("Euclid Deep Field North", (269.7, 63.7), (269.7, 62.8)),
+                ("Euclid Deep Field Fornax", (52.9, -26.5), (52.9, -25.6)), ("Euclid Deep Field South", (58.0, -50.5), (58.0, -46.0)),
+                ("Kepler field", (290.7, 37.0), (290.7, 35.8)), ("SMC", (14.0, -70.4), (14.0, -68.9)), ("LMC", (80.3, -69.5), (110.0, -69.5)), ("Fornax", (39.97, -34.5), (39.97, -32.5))]:
+            self.assertIn(name, seen(*inside))
+            self.assertNotIn(name, seen(*outside))
 
     def test_index_keeps_empty_days_and_the_last_check_of_each_day(self):
         with tempfile.TemporaryDirectory() as folder, mock.patch.object(update, "DATA", Path(folder)):

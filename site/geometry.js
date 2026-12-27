@@ -42,11 +42,15 @@ export function inside([x, y], polygon) {
   return odd;
 }
 
-// Whether any part of a circle is on a polygon, also when either lies within the other.
-export function touches([x, y], radius, polygon) {
-  return inside([x, y], polygon) || polygon.some(([x1, y1], i) => {
-    const [x2, y2] = polygon[(i + 1) % polygon.length], dx = x2 - x1, dy = y2 - y1;
-    const t = Math.max(0, Math.min(1, ((x - x1) * dx + (y - y1) * dy) / (dx * dx + dy * dy)));
-    return Math.hypot(x - x1 - t * dx, y - y1 - t * dy) <= radius;
+// Whether any part of an ellipse is on a polygon, also when either lies within the other. Axes are full lengths in
+// arcmin, pa is in degrees east of north, and the plane is tangentPlane's.
+export function touches([x, y], [major, minor, pa], polygon) {
+  const sin = Math.sin(pa * RAD), cos = Math.cos(pa * RAD), stretch = major / minor || 1;
+  // Turned and stretched so that the ellipse becomes a circle around (0, 0).
+  const around = polygon.map(([px, py]) => [((px - x) * cos - (py - y) * sin) * stretch, (px - x) * sin + (py - y) * cos]);
+  return inside([0, 0], around) || around.some(([x1, y1], i) => {
+    const [x2, y2] = around[(i + 1) % around.length], dx = x2 - x1, dy = y2 - y1;
+    const t = Math.max(0, Math.min(1, -(x1 * dx + y1 * dy) / (dx * dx + dy * dy)));
+    return Math.hypot(x1 + t * dx, y1 + t * dy) <= major / 120;
   });
 }

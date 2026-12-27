@@ -1,0 +1,11 @@
+[
+{"name": "Galactic bulge", "aliases": [], "galactic": [10, 10], "note": "Within 10° of the Galactic center in both longitude and latitude", "source": "https://arxiv.org/abs/1805.01142"},
+{"name": "Galactic plane", "aliases": [], "galactic": [180, 5], "note": "Within 5° of the Galactic plane", "source": "https://roman-docs.stsci.edu/roman-community-defined-surveys/galactic-plane-survey"},
+{"name": "COSMOS", "aliases": [], "circle": [150.1, 2.1819, 1.739], "note": "Deep field of Roman's wide-area survey, as a 9.5 square degree circle", "source": "https://roman-docs.stsci.edu/roman-community-defined-surveys/high-latitude-wide-area-survey"},
+{"name": "XMM-LSS", "aliases": [], "circle": [35.7083, -4.75, 1.739], "note": "Deep field of Roman's wide-area survey, as a 9.5 square degree circle", "source": "https://roman-docs.stsci.edu/roman-community-defined-surveys/high-latitude-wide-area-survey"},
+{"name": "ELAIS-N1", "aliases": ["ELAIS N1"], "circle": [242.5042, 54.51, 2.156], "note": "Northern field of Roman's time-domain survey, as a 14.6 square degree circle", "source": "https://roman-docs.stsci.edu/roman-community-defined-surveys/high-latitude-time-domain-survey"},
+{"name": "Euclid Deep Field North", "aliases": ["EDFN", "EDF-N"], "circle": [269.7329, 66.0177, 2.523], "note": "20 square degree circle", "source": "https://www.cosmos.esa.int/web/euclid/euclid-survey"},
+{"name": "Euclid Deep Field Fornax", "aliases": ["EDFF", "EDF-F"], "circle": [52.9317, -28.0885, 1.784], "note": "10 square degree circle", "source": "https://www.cosmos.esa.int/web/euclid/euclid-survey"},
+{"name": "Euclid Deep Field South", "aliases": ["EDFS", "EDF-S"], "polygon": [[63.25, -45.67], [65.35, -46.1], [66.4, -47.25], [65.99, -48.72], [59.25, -51.19], [56.95, -50.82], [55.9, -49.4], [56.8, -47.99]], "note": "ESA's published eight-sided outline, 23 square degrees", "source": "https://www.cosmos.esa.int/web/euclid/euclid-survey"},
+{"name": "Kepler field", "aliases": [], "circle": [290.6667, 44.5, 8], "note": "Within 8° of the field's center, to reach the corners of Kepler's detector array", "source": "https://arxiv.org/abs/1001.0268"}
+]

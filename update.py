@@ -51,9 +51,16 @@ PROGRAM_COLUMNS = {"title": "program_title", "pi": "investigator_name",
                    "category": "program_category", "subcategory": "program_subcategory"}
 CORNERS = np.array(json.loads((SITE / "corners.json").read_text()))     # (18, 4, 2) deg around V1
 CATALOG = json.loads((SITE / "catalog.json").read_text())
+REGIONS = json.loads((SITE / "regions.json").read_text())
+TAG_ARCMIN = 60         # galaxies at least this long are tags on the site, like the regions
 
 
 # --- geometry (same as site/geometry.js) ---
+
+# Rows: the Galactic x, y, and z axes in ICRS (the same as astropy's to 1e-7).
+GALACTIC = np.array([[-0.0548755604, -0.8734370902, -0.4838350155], [0.4941094279, -0.4448296300, 0.7469822445],
+                     [-0.8676661490, -0.1980763734, 0.4559837762]])
+
 
 def unit(lon, lat):
     lon, lat = np.radians(lon), np.radians(lat)
@@ -104,13 +111,41 @@ def objects_on_detectors(ra_v1, dec_v1, pa_v3):
     east = np.array([-np.sin(ra), np.cos(ra), 0])
     axes = np.stack([east, np.cross(center, east)], -1)
     plane = lambda v: np.degrees(v @ axes / (v @ center)[..., None])
-    p, a = plane(places[near])[:, None, None], plane(corners)       # (objects, 1, 1, 2) and (18, 4, 2)
-    b = np.roll(a, -1, axis=1)
-    along = np.clip(((p - a) * (b - a)).sum(-1) / ((b - a) ** 2).sum(-1), 0, 1)
-    distance = np.linalg.norm(p - a - along[..., None] * (b - a), axis=-1).min((1, 2))
-    turn = (b[..., 0] - a[..., 0]) * (p[..., 1] - a[..., 1]) - (b[..., 1] - a[..., 1]) * (p[..., 0] - a[..., 0])
+    major, minor, pa = np.array([CATALOG[i][6:9] for i in near]).reshape(-1, 3).T
+    sin, cos = np.sin(np.radians(pa)), np.cos(np.radians(pa))
+    # Corners from each object's center, turned and stretched so that its ellipse becomes a circle: (objects, 18, 4, 2).
+    stretch = np.divide(major, minor, out=np.ones(len(near)), where=minor > 0)
+    turned = np.stack([np.stack([cos * stretch, -sin * stretch], -1), np.stack([sin, cos], -1)], -1)
+    a = np.einsum("dcx,oxy->odcy", plane(corners), turned) - np.einsum("ox,oxy->oy", plane(places[near]), turned)[:, None, None]
+    b = np.roll(a, -1, axis=2)
+    along = np.clip(-(a * (b - a)).sum(-1) / ((b - a) ** 2).sum(-1), 0, 1)
+    distance = np.linalg.norm(a + along[..., None] * (b - a), axis=-1).min((1, 2))
+    turn = a[..., 0] * b[..., 1] - a[..., 1] * b[..., 0]
     inside = ((turn > 0).all(-1) | (turn < 0).all(-1)).any(-1)      # detectors are convex
     return [CATALOG[i][0] for i in near[inside | (distance <= radius[near])]]
+
+
+def regions_on_detectors(ra_v1, dec_v1, pa_v3):
+    """Names of the regions in regions.json that hold any of 12 points along the edge of a detector (every 0.04 deg)."""
+    corners = corners_on_sky(ra_v1, dec_v1, pa_v3)
+    points = np.concatenate([corners + t * (np.roll(corners, -1, axis=1) - corners) for t in (0, 1 / 3, 2 / 3)]).reshape(-1, 3)
+    points /= np.linalg.norm(points, axis=-1, keepdims=True)
+    found = []
+    for region in REGIONS:
+        if "circle" in region:
+            ra, dec, radius = region["circle"]
+            held = separation(points, unit(ra, dec)) <= radius
+        elif "galactic" in region:
+            x, y, z = GALACTIC @ points.T
+            l, b = np.degrees(np.arctan2(y, x)), np.degrees(np.arcsin(z))
+            held = (abs(l) <= region["galactic"][0]) & (abs(b) <= region["galactic"][1])
+        else:       # a convex polygon: on the same side of every edge as its middle
+            vertices = np.array([unit(*v) for v in region["polygon"]])
+            edges = np.cross(vertices, np.roll(vertices, -1, axis=0))
+            held = ((points @ edges.T) * (edges @ middle(vertices)) >= 0).all(-1)
+        if held.any():
+            found.append(region["name"])
+    return found
 
 
 # --- MAST ---
@@ -306,15 +341,28 @@ def now():
     return dt.datetime.now(dt.timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
 
 
-def write_objects(results):
-    """objects.json: {day: {program: catalog objects on the detectors}}, for the site's search."""
+def write_objects(results, fields):
+    """objects.json: {day: {program: catalog objects and regions on the detectors}}, for the site's search. Also adds
+    the regions and large galaxies to each field's tags."""
+    large = {o[0] for o in CATALOG if o[3] in ("G", "LV") and o[6] >= TAG_ARCMIN}
     objects = load("objects.json", {})
     for day, exposures in results.items():
         found = {}
-        for program, *pointing in {(e["program"], e["ra_v1"], e["dec_v1"], e["pa_v3"]) for e in exposures if has_pointing(e)}:
-            found.setdefault(program, set()).update(objects_on_detectors(*pointing))
+        for program, field, *pointing in {(e["program"], e["field"], e["ra_v1"], e["dec_v1"], e["pa_v3"]) for e in exposures if has_pointing(e)}:
+            objects_here, regions = objects_on_detectors(*pointing), regions_on_detectors(*pointing)
+            found.setdefault(program, set()).update(objects_here, regions)
+            fields[field]["tags"] = sorted({*fields[field].get("tags", []), *regions, *large.intersection(objects_here)})
         objects[day] = {program: sorted(names) for program, names in sorted(found.items()) if names}
     save("objects.json", {day: programs for day, programs in sorted(objects.items()) if programs})
+
+
+def retag():
+    """Work out every day's objects and tags again, after a change to catalog.json or regions.json."""
+    fields = load("fields.json", {})
+    for field in fields.values():
+        field["tags"] = []
+    write_objects({path.stem: load_day(path.stem) for path in sorted(DATA.glob("????-??-??.json"))}, fields)
+    save("fields.json", fields)
 
 
 def write_index(current_through, checked):
@@ -368,8 +416,8 @@ def update(days):
         if exposures:
             save_day(day, exposures)
     save("programs.json", programs)
+    write_objects(results, fields)
     save("fields.json", fields)
-    write_objects(results)
     write_index(current_through, checked)
 
 

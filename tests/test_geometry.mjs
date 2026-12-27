@@ -32,10 +32,16 @@ test("a point is inside or outside a polygon", () => {
   assert.ok(!inside([3, 1], square));
 });
 
-test("a circle touches a polygon it overlaps, contains, or lies in", () => {
+test("an ellipse touches a polygon it overlaps, contains, or lies in", () => {
   const square = [[0, 0], [1, 0], [1, 1], [0, 1]];
-  assert.ok(touches([0.5, 0.5], 0, square));
-  assert.ok(touches([1.2, 0.5], 0.3, square));
-  assert.ok(touches([5, 5], 20, square));
-  assert.ok(!touches([1.2, 0.5], 0.1, square));
+  assert.ok(touches([0.5, 0.5], [0, 0, 0], square));
+  assert.ok(touches([1.2, 0.5], [36, 36, 0], square));
+  assert.ok(touches([5, 5], [2400, 2400, 0], square));
+  assert.ok(!touches([1.2, 0.5], [12, 12, 0], square));
+  // Long east-west (PA 90) it reaches the square; long north-south it does not.
+  assert.ok(touches([1.4, 0.5], [60, 12, 90], square));
+  assert.ok(!touches([1.4, 0.5], [60, 12, 0], square));
+  // PA 45 runs from northeast (up left) to southwest (down right).
+  assert.ok(touches([1.3, 1.3], [60, 6, 45], square));
+  assert.ok(!touches([1.3, -0.3], [60, 6, 45], square));
 });
