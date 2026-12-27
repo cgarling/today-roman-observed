@@ -1,0 +1,153 @@
+{
+ "1400": {
+  "targets": [
+   [
+    "COSMOS",
+    150.1,
+    2.18194
+   ],
+   [
+    "XMM-LSS",
+    35.7083333,
+    -4.75
+   ]
+  ],
+  "title": "Roman High-Latitude Wide-Area Survey",
+  "pi": "Barclay, Thomas",
+  "category": "CCS",
+  "subcategory": "HLWA"
+ },
+ "1009": {
+  "targets": [
+   [
+    "WD1657+343",
+    254.7129687,
+    34.31481
+   ],
+   [
+    "WD1057+719",
+    165.14268,
+    71.63414
+   ],
+   [
+    "WDFS0458-56",
+    74.5952283,
+    -56.62625
+   ],
+   [
+    "SNAP-2",
+    244.9420958,
+    55.57163
+   ],
+   [
+    "C26202",
+    53.1369704,
+    -27.86343
+   ],
+   [
+    "SF1615+001A",
+    244.5593313,
+    0.00239
+   ],
+   [
+    "NGC2506-G31",
+    120.05923,
+    -10.79154
+   ],
+   [
+    "WDFS1557+55",
+    239.4391746,
+    55.76936
+   ]
+  ],
+  "title": "CAR 141: WFI Spectrophotometric Response",
+  "pi": "Calamida, Annalisa",
+  "category": "COM",
+  "subcategory": "WFI"
+ },
+ "1012": {
+  "targets": [
+   [
+    "EDFN",
+    268.813,
+    65.286
+   ]
+  ],
+  "title": "CAR-144: Edge/Trace mapping,  PSF and Relative flux (GRISM)",
+  "pi": "Mehta, Vihang",
+  "category": "COM",
+  "subcategory": "WFI"
+ },
+ "1015": {
+  "targets": [
+   [
+    "EDFN",
+    268.813,
+    65.286
+   ]
+  ],
+  "title": "CAR-147: Edge/Trace mapping,  PSF and Relative flux (PRISM)",
+  "pi": "Mehta, Vihang",
+  "category": "COM",
+  "subcategory": "WFI"
+ },
+ "1042": {
+  "targets": [
+   [
+    "EDFN",
+    268.0529,
+    64.781
+   ]
+  ],
+  "title": "CAR-192 Ice Characterization - Trending WSM (Prism)",
+  "pi": "Walth, Gregory",
+  "category": "COM",
+  "subcategory": "WFI"
+ },
+ "1043": {
+  "targets": [
+   [
+    "Kepler-Field1",
+    294.3208333,
+    46.38833
+   ],
+   [
+    "CVZ-North",
+    270.0,
+    66.56
+   ]
+  ],
+  "title": "CAR-201 Ice Characterization (Imaging)",
+  "pi": "Perkins, Jeremy S",
+  "category": "COM",
+  "subcategory": "WFI"
+ },
+ "1046": {
+  "targets": [
+   [
+    "Attitude1",
+    340.2632679,
+    11.60156
+   ],
+   [
+    "Attitude2",
+    65.113815,
+    77.32286
+   ],
+   [
+    "Attitude3",
+    65.113815,
+    77.32286
+   ],
+   [
+    "Attitude4",
+    246.0,
+    33.6
+   ]
+  ],
+  "title": "CAR-187 STOP Thermal Distortion Characterization",
+  "pi": "Liu, Alice",
+  "category": "COM",
+  "subcategory": "WFSC"
+ }
+}
