@@ -2298,11 +2298,11 @@
   "program": "1400",
   "ra": 32.972,
   "dec": -17.6867,
-  "size": 4.5,
-  "image": "1400_32.97-17.69_4.5.jpg",
+  "size": 6.0,
+  "image": "1400_32.97-17.69_6.0.jpg",
   "target": null,
   "target_deg": null,
-  "image_size": 4.5,
+  "image_size": 6.0,
   "tags": []
  },
  "1400_34.01-20.86": {
@@ -2320,22 +2320,77 @@
   "program": "1400",
   "ra": 34.0076,
   "dec": -23.818,
-  "size": 5.5,
-  "image": "1400_34.01-23.82_5.5.jpg",
+  "size": 6.0,
+  "image": "1400_34.01-23.82_6.0.jpg",
   "target": null,
   "target_deg": null,
-  "image_size": 5.5,
+  "image_size": 6.0,
   "tags": []
  },
  "1400_18.10-34.05": {
   "program": "1400",
   "ra": 18.1019,
   "dec": -34.0516,
+  "size": 4.5,
+  "image": "1400_18.10-34.05_4.5.jpg",
+  "target": null,
+  "target_deg": null,
+  "image_size": 4.5,
+  "tags": []
+ },
+ "1400_38.77-8.34": {
+  "program": "1400",
+  "ra": 38.7651,
+  "dec": -8.3444,
   "size": 4.0,
-  "image": "1400_18.10-34.05_4.0.jpg",
+  "image": "1400_38.77-8.34_4.0.jpg",
   "target": null,
   "target_deg": null,
   "image_size": 4.0,
+  "tags": []
+ },
+ "1400_30.57-18.95": {
+  "program": "1400",
+  "ra": 30.5737,
+  "dec": -18.9505,
+  "size": 6.0,
+  "image": "1400_30.57-18.95_6.0.jpg",
+  "target": null,
+  "target_deg": null,
+  "image_size": 6.0,
+  "tags": []
+ },
+ "1400_31.41-23.93": {
+  "program": "1400",
+  "ra": 31.4095,
+  "dec": -23.9254,
+  "size": 5.5,
+  "image": "1400_31.41-23.93_5.5.jpg",
+  "target": null,
+  "target_deg": null,
+  "image_size": 5.5,
+  "tags": []
+ },
+ "1400_30.64-21.53": {
+  "program": "1400",
+  "ra": 30.6386,
+  "dec": -21.5285,
+  "size": 1.5,
+  "image": "1400_30.64-21.53_1.5.jpg",
+  "target": null,
+  "target_deg": null,
+  "image_size": 1.5,
+  "tags": []
+ },
+ "1098_83.92-33.93": {
+  "program": "1098",
+  "ra": 83.9203,
+  "dec": -33.9263,
+  "size": 1.5,
+  "image": "1098_83.92-33.93_1.5.jpg",
+  "target": null,
+  "target_deg": null,
+  "image_size": 1.5,
   "tags": []
  }
 }
