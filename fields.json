@@ -2403,5 +2403,18 @@
   "target_deg": null,
   "image_size": 1.5,
   "tags": []
+ },
+ "1024_58.87-49.26": {
+  "program": "1024",
+  "ra": 58.8673,
+  "dec": -49.2582,
+  "size": 1.5,
+  "image": "1024_58.87-49.26_1.5.jpg",
+  "target": null,
+  "target_deg": null,
+  "image_size": 1.5,
+  "tags": [
+   "Euclid Deep Field South"
+  ]
  }
 }

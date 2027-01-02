@@ -461,29 +461,9 @@
  "1024": {
   "targets": [
    [
-    "NAME-LMC",
-    80.8941667,
-    -69.75611
-   ],
-   [
-    "Dense-field",
-    281.52862,
-    -6.41028
-   ],
-   [
-    "NGC-6819",
-    295.3270833,
-    40.19
-   ],
-   [
-    "Euclid-selfcal",
-    268.812745,
-    65.28559
-   ],
-   [
-    "ABELL-3266",
-    67.85042,
-    -61.44389
+    "LMC-Astrometric-Field",
+    80.5,
+    -69.5
    ]
   ],
   "title": "CAR-172: Count-rate dependent nonlinearity (Lamp-on-Lamp-off)",
